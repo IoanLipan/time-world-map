@@ -5,7 +5,7 @@ const T=JSON.parse(document.getElementById('t').textContent),EN=T.lang==='en';
 const E=[-5000,-1000,500,1500,1800];
 const PAL=['#e2664f','#e9a23b','#f0cf65','#9dbb61','#5fa777','#57b3a6','#7fc4d6','#6b93d1','#a593d8','#c983bd','#e99aa8','#c9a27a','#cd8350','#ded6b0'];
 // Per era: deep sea and the colour of land without data (same order as data-e in style.css)
-const MARE=['#2a1b04','#330d07','#0b1a4d','#06291e','#05070b'],GOL=['#6f5626','#7a4035','#41589c','#3f6f5c','#3b4351'];
+const MARE=['#2a1b04','#330d07','#0b1a4d','#06291e','#05070b'],GOL=['#4a3712','#54251d','#243774','#214a3c','#1f242d'];
 let era=1;const linistit=matchMedia('(prefers-reduced-motion:reduce)');
 const USCAT=135e6; // km², without Antarctica
 const t=(k,v)=>T[k].replaceAll(/\{(\w*)\}/g,(_,p)=>p?v[p]:v);
@@ -39,10 +39,11 @@ let raf=0;const draw=()=>{raf||=requestAnimationFrame(()=>{raf=0;pict()})};
 function pict(){if(!cur||!W)return;const[s,ox,oy]=baza(),k=s*z.k,tx=z.x+z.k*ox,ty=z.y+z.k*oy;
  x.setTransform(R,0,0,R,0,0);x.fillStyle=MARE[era];x.fillRect(0,0,W,H);
  x.setTransform(R*k,0,0,R*k,R*tx,R*ty);x.lineJoin='round';
- for(const f of cur.fs){x.globalAlpha=sel&&sel.g!==f.g?.32:1;x.fillStyle=culoare(f.g);x.fill(f.p,'evenodd');x.globalAlpha=1;x.strokeStyle=f.n?MARE[era]:GOL[era];x.lineWidth=.6/k;x.stroke(f.p)}
+ const are=sel&&cur.fs.some(f=>f.g===sel.g); // a state missing from this year dims nothing
+ for(const f of cur.fs){x.globalAlpha=are&&sel.g!==f.g?.32:1;x.fillStyle=culoare(f.g);x.fill(f.p,'evenodd');x.globalAlpha=1;x.strokeStyle=f.n?MARE[era]:GOL[era];x.lineWidth=.6/k;x.stroke(f.p)}
  if(sel){x.strokeStyle='#fff';x.lineWidth=1.6/k;for(const f of cur.fs)if(f.g===sel.g)x.stroke(f.p)}
  x.setTransform(R,0,0,R,0,0);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#120d04';const box=[];
- for(const f of cur.fs){if(!f.l||sel&&sel.g!==f.g)continue;const cx=f.l[0]*k+tx,cy=f.l[1]*k+ty,w=f.l[2]*k*.94;if(w<26||cx<0||cx>W||cy<0||cy>H)continue;
+ for(const f of cur.fs){if(!f.l||are&&sel.g!==f.g)continue;const cx=f.l[0]*k+tx,cy=f.l[1]*k+ty,w=f.l[2]*k*.94;if(w<26||cx<0||cx>W||cy<0||cy>H)continue;
   const ws=f.e.split(' ');let L=[f.e];const F=q=>`700 ${q}px Schibsted,sans-serif`;x.font=F(10);let tw=x.measureText(f.e).width;
   if(ws.length>1&&tw>w*.8){let bm=1e9;for(let j=1;j<ws.length;j++){const a=ws.slice(0,j).join(' '),b=ws.slice(j).join(' '),m=Math.max(x.measureText(a).width,x.measureText(b).width);if(m<bm){bm=m;L=[a,b]}}tw=bm}
   const q=Math.min(19,10*w/tw);if(q<10)continue;const hw=tw*q/20+2,hh=q*L.length*.52;
@@ -52,7 +53,6 @@ function pict(){if(!cur||!W)return;const[s,ox,oy]=baza(),k=s*z.k,tx=z.x+z.k*ox,t
 function fisa(){
  if(!sel){$('fisa').innerHTML=`<p>${T.atinge}</p>`;return}
  const{n,g}=sel;
- if(!n){$('fisa').innerHTML=`<p>${T.faraDate}</p>`;return}
  const h=ist[g]||{},ys=Object.keys(h).map(Number).sort((a,b)=>a-b),an=Y[i].an,mx=Math.max(...Object.values(h)),vf=ys.find(y=>h[y]===mx),acum=h[an],nn=esc(N(n)),ng=esc(N(g));
  const d=fise[n]||fise[g],pg=T.pagini[n]?n:T.pagini[g]?g:'',proc=a=>t('uscat',nr(a/USCAT*100,a/USCAT<.01?2:1)),sari=y=>`<button data-y="${y}">${ani(y)}</button>`,et=y=>ani(y)+': '+(h[y]?km(h[y]):T.nuApare);
  $('fisa').innerHTML=`<div id="cap"><h2><i style="background:${culoare(g)}"></i>${nn}</h2><button id="gata" aria-label="${T.inchide}">×</button></div>
@@ -61,8 +61,8 @@ function fisa(){
 <dt>${T.maxim}</dt><dd>${t('maximV',{a:km(mx),y:sari(vf)})}</dd>
 <dt>${T.peHarta}</dt><dd>${ys.length>1?t('dinPana',{a:sari(ys[0]),b:sari(ys.at(-1))}):t('doar',sari(ys[0]))}</dd></dl>
 <p class="leg">${pg?`<a class="btn" href="${T.pagini[pg]}">${t('pagina',esc(N(pg)))}</a>`:''}<a target="_blank" rel="noopener" href="https://${T.lang}.wikipedia.org/w/index.php?search=${encodeURIComponent(N(n))}">${t('wiki',nn)}</a></p></div>
-${ys.length>1?`<div><div id="evo">${Y.filter(m=>m.an>=ys[0]&&m.an<=ys.at(-1)).map(m=>`<button data-y="${m.an}"${m.an===an?' aria-current="true"':''} aria-label="${et(m.an)}" title="${et(m.an)}"><u style="height:${(h[m.an]||0)/mx*100}%;background:${culoare(g)}"></u></button>`).join('')}</div><div class="cap2"><span>${ani(ys[0])}</span><span>${T.suprafata}</span><span>${ani(ys.at(-1))}</span></div></div>`:''}</div>`}
-// Info panel: 0 the period, 1 the largest, 2 peoples. On phones it can cover the map (.inalt).
+${ys.length>1?`<div><div id="evo">${Y.filter(m=>m.an>=ys[0]&&m.an<=ys.at(-1)).map(m=>`<button data-y="${m.an}"${h[m.an]?'':' disabled'}${m.an===an?' aria-current="true"':''} aria-label="${et(m.an)}" title="${et(m.an)}"><u style="height:${(h[m.an]||0)/mx*100}%;background:${culoare(g)}"></u></button>`).join('')}</div><div class="cap2"><span>${ani(ys[0])}</span><span>${T.suprafata}</span><span>${ani(ys.at(-1))}</span></div></div>`:''}</div>`}
+// Info panel: 0 the period, 1 the largest, 2 peoples, 3 more. On phones it can cover the map (.inalt).
 const pan=[...document.querySelectorAll('.pan')],file=[...document.querySelectorAll('#file button:not(#sus)')];
 function fila(k){pan.forEach((p,j)=>p.hidden=j!==k);file.forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
 function inalt(v){$('info').classList.toggle('inalt',v);$('sus').setAttribute('aria-expanded',v)}
@@ -100,7 +100,7 @@ function show(k,s=sel){i=Math.max(0,Math.min(Y.length-1,k));const m=Y[i],me=++to
 const laAn=y=>{stop();return show(Y.findIndex(m=>m.an===y))};
 
 // One bar per map. Heights are world population; the current map takes the accent.
-function graf(){const mx=Y.at(-1).pop;$('popv').textContent=lume(Y[i].pop);
+function graf(){const mx=Y.at(-1).pop;
  if(!$('graf').children.length)$('graf').innerHTML=Y.map(m=>`<u title="${ani(m.an)}: ${lume(m.pop)}" style="height:${Math.max(.6,m.pop/mx*100)}%"></u>`).join('');
  [...$('graf').children].forEach((u,j)=>u.classList.toggle('acum',j===i))}
 
@@ -125,13 +125,14 @@ function cauta(){const q=simplu($('q').value);if(!q)return;const K=Object.keys(i
 $('cauta').onsubmit=e=>{e.preventDefault();cauta()};
 $('q').oninput=e=>{$('q').setCustomValidity('');if(e.inputType==='insertReplacementText'||!e.inputType){if(cheie($('q').value))cauta()}};
 
-const zm=d3.zoom().scaleExtent([1,16]).filter(e=>e.type==='wheel'?e.ctrlKey||z.k>1||e.metaKey:!e.button&&!(e.type==='touchstart'&&e.touches.length<2&&z.k===1)).on('zoom',e=>{z=e.transform;cv.style.touchAction=z.k>1?'none':'pan-y';$('tip').hidden=true;$('zr').hidden=z.k===1;draw()});
-const D=d3.select(cv).call(zm);cv.style.touchAction='pan-y';
+const zm=d3.zoom().scaleExtent([1,16]).on('zoom',e=>{z=e.transform;$('tip').hidden=true;$('zr').hidden=z.k===1;draw()});
+const D=d3.select(cv).call(zm);
 $('zp').onclick=()=>D.call(zm.scaleBy,1.7);$('zm').onclick=()=>D.call(zm.scaleBy,1/1.7);$('zr').onclick=intreaga;
 function sub(e){if(!cur)return;const[s,ox,oy]=baza(),k=s*z.k,b=cv.getBoundingClientRect();x.setTransform(1,0,0,1,0,0);
- return cur.fs.findLast(f=>x.isPointInPath(f.p,(e.clientX-b.left-z.x-z.k*ox)/k,(e.clientY-b.top-z.y-z.k*oy)/k,'evenodd'))}
-cv.addEventListener('click',e=>{const f=sub(e);alege(!f||sel&&f.n&&sel.n===f.n?null:{n:f.n,g:f.g})});
-cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const f=sub(e),t=$('tip'),b=cv.getBoundingClientRect(),px=e.clientX-b.left;t.hidden=!f?.n;if(t.hidden)return;
+ // Land without data for this year cannot be selected.
+ return cur.fs.findLast(f=>f.n&&x.isPointInPath(f.p,(e.clientX-b.left-z.x-z.k*ox)/k,(e.clientY-b.top-z.y-z.k*oy)/k,'evenodd'))}
+cv.addEventListener('click',e=>{const f=sub(e);if(f||sel)alege(!f||sel?.n===f.n?null:{n:f.n,g:f.g})});
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const f=sub(e),t=$('tip'),b=cv.getBoundingClientRect(),px=e.clientX-b.left;t.hidden=!f;cv.style.cursor=f?'pointer':'';if(t.hidden)return;
  t.textContent=N(f.n)+(f.g!==f.n?' ('+N(f.g)+')':'');t.style.transform=`translate(${Math.min(px+14,W-t.offsetWidth-4)}px,${Math.max(0,e.clientY-b.top-34)}px)`});
 cv.addEventListener('pointerleave',()=>$('tip').hidden=true);
 const ro=new ResizeObserver(()=>{W=$('h').clientWidth;H=$('h').clientHeight;R=Math.min(3,devicePixelRatio||1);cv.width=W*R;cv.height=H*R;zm.extent([[0,0],[W,H]]).translateExtent([[0,0],[W,H]]);draw()});

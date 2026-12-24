@@ -32,9 +32,9 @@
   <div id="ere"></div>
 </div>
 
-<!-- Fixed size: its text scrolls inside, so nothing above it ever moves. -->
+<!-- Fixed size: the page itself never scrolls, long text scrolls inside the panel. -->
 <section id="info" data-t="0" aria-label="{{info}}">
-  <div id="file"><button aria-pressed="true">{{filaAn}}</button><button aria-pressed="false">{{filaTop}}</button><button aria-pressed="false">{{filaPop}}</button><button id="sus" aria-expanded="false" aria-label="{{panou}}"><i></i></button></div>
+  <div id="file"><button aria-pressed="true">{{filaAn}}</button><button aria-pressed="false">{{filaTop}}</button><button aria-pressed="false">{{filaPop}}</button><button aria-pressed="false">{{filaMai}}</button><button id="sus" aria-expanded="false" aria-label="{{panou}}"><i></i></button></div>
   <div class="pan"><p id="ce"></p><p id="po"></p><div id="lume"></div><p><a id="ep" href="{{urlEp}}"></a></p></div>
   <div class="pan" hidden><h2 class="vh" id="topt">{{top}}</h2><div id="top"></div></div>
   <div class="pan" hidden>
@@ -44,28 +44,14 @@
     </form>
     <div id="fisa" aria-live="polite"><p>{{atinge}}</p></div>
   </div>
+  <div class="pan" hidden>
+    <nav id="mai">{{legaturi}}</nav>
+    <h2>{{popTitlu}}</h2>
+    <div id="graf" role="img" aria-label="{{popAlt}}"></div>
+  </div>
 </section>
 </div>
 
-<main>
-  <section class="sec" id="pop">
-    <div class="w split"><h2>{{popTitlu}}</h2><p>{{popText}}</p></div>
-    <p class="w" id="popv"></p>
-    <div id="graf" role="img" aria-label="{{popAlt}}"></div>
-  </section>
-{{prim}}
-  <section aria-labelledby="hep"><div data-e="4" class="w" style="padding-block:clamp(56px,7vw,104px) clamp(28px,3vw,48px)"><h2 id="hep">{{benziTitlu}}</h2></div>
-{{benzi}}
-  </section>
-  <section data-e="4" class="w sec">
-    <h2>{{imperii}}</h2>
-    {{listaImp}}
-    <div class="split mt2 text" id="note"><h2>{{exact}}</h2><div>
-{{note}}
-    </div></div>
-  </section>
-</main>
-{{subsol}}
 <noscript>{{js}}</noscript>
 <script type="application/json" id="t">{{json}}</script>
 {{consent}}

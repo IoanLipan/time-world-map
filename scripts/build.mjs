@@ -114,7 +114,7 @@ const consent = l => { const T = texte[l]; return GA ? `<div id="cookie" data-ga
 <script defer src="/consent.js"></script>` : ''; };
 const url = (l, k) => `${baza[l]}${texte[l][k]}/`;
 const CREDITE = '<a href="https://commons.wikimedia.org/w/index.php?curid=42131230">Babylonian map</a>, Osama Shukir Muhammed Amin FRCP(Glasg), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=69421576">Tabula Rogeriana</a>, Konrad Miller, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Turin_Papyrus_(geological_map)_-_Museo_Egizio_Turin_C_1879_1969_1899_p01.jpg">Turin papyrus</a>, Museo Egizio, CC0; <a href="https://commons.wikimedia.org/wiki/File:Theatrum_Orbis_Terrarum,_by_Abraham_Ortelius,_World,_1572.jpg">Ortelius</a>; <a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg">The Blue Marble</a>, NASA; <a href="https://commons.wikimedia.org/wiki/File:Ulm_Ptolemy_world_map.tif">Ptolemy, Ulm</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=98593667">Imperial Federation Map</a>, CC0. Wikimedia Commons.';
-const subsol = (l, era = 4) => { const T = texte[l]; return `<footer class="w" data-e="${era}"><a class="marca" href="${baza[l]}">${T.site}</a><nav><a href="${baza[l]}">${T.harta}</a><a href="${url(l, 'dirRang')}">${T.rang}</a><a href="${url(l, 'dirImperii')}">${T.imperii}</a><a href="${url(l, 'dirEpoci')}">${T.epoci}</a><a href="${url(l, 'dirConfid')}">${T.confid}</a>${GA ? `<button class="setari-cookie">${T.cookieuri}</button>` : ''}</nav><p class="small">${T.credite}: ${CREDITE}</p></footer>`; };
+const subsol = (l, era = 4) => { const T = texte[l]; return `<footer class="w" data-e="${era}"><a class="marca" href="${baza[l]}">${T.site}</a><nav><a href="${baza[l]}">${T.harta}</a><a href="${url(l, 'dirRang')}">${T.rang}</a><a href="${url(l, 'dirImperii')}">${T.imperii}</a><a href="${url(l, 'dirEpoci')}">${T.epoci}</a><a href="${url(l, 'dirDespre')}">${T.despre}</a><a href="${url(l, 'dirConfid')}">${T.confid}</a>${GA ? `<button class="setari-cookie">${T.cookieuri}</button>` : ''}</nav><p class="small">${T.credite}: ${CREDITE}</p></footer>`; };
 const meniu = (l, alt) => { const T = texte[l]; return `<nav class="sus w"><a class="marca" href="${baza[l]}">${T.site}</a><a href="${url(l, 'dirRang')}">${T.rang}</a><a href="${url(l, 'dirImperii')}">${T.imperii}</a><a href="${url(l, 'dirEpoci')}">${T.epoci}</a><a href="${alt}" hreflang="${alta[l]}" lang="${alta[l]}">${T.altaLimba}</a></nav>`; };
 function pagina(l, o, corp) {
   pagini.push(o.urls[l]);
@@ -174,14 +174,10 @@ for (const l of ['ro', 'en']) {
   const urlR = url(l, 'dirRang');
 
   const paginiImp = Object.fromEntries(NI.map(n => [n, urlImp(l, n)]));
-  const castig = []; // on a tie, show an empire that is not in the list yet
-  for (const k of [1, 2, 3, 7, 0]) { const m = Math.max(...RG.map(e => e.v[k] ?? 0)), c = RG.filter(e => e.v[k] === m); castig.push([k, c.find(e => !castig.some(x => x[1] === e)) ?? c[0]]); }
-  const ascuns = ['note', 'epText', 'confidText', 'epPic', 'met', 'cat', 'expl', 'primC', 'popText', 'rangD'];
+  const ascuns = ['note', 'epText', 'confidText', 'epPic', 'met', 'cat', 'expl', 'rangD'];
   const acasa = {
     ...T, head: head(l, { titlu: T.titlu, descriere: T.descriere, urls: baza }), baza: baza[l], altUrl: baza[alta[l]], altLang: alta[l], urlRang: urlR, urlEp: url(l, 'dirEpoci'),
-    note: T.note.map(p => `      <p>${p}</p>`).join('\n'), consent: consent(l), json: JSON.stringify({ ...Object.fromEntries(Object.entries(T).filter(([k]) => !ascuns.includes(k))), pagini: paginiImp, eraUrl: T.ere.map((_, e) => urlEp(l, e)) }).replaceAll('<', '\\u003c'),
-    prim: `  <section class="w sec" data-e="r"><h2>${T.primT}</h2><div class="prim">${castig.map(([k, e], c) => `<a href="${urlR}${k ? '#' + SL[k] : ''}"><b class="t">${esc(e.nume[j])}</b><span>${T.primC[c]}: ${valori(l, e)[k]}</span></a>`).join('')}</div><p class="mt"><a class="btn" href="${urlR}">${T.primB}</a></p></section>`,
-    benzi: benzi(l), listaImp: lista(l, NI), subsol: subsol(l),
+    legaturi: ['dirRang', 'dirImperii', 'dirEpoci', 'dirDespre', 'dirConfid'].map((k, n) => `<a href="${url(l, k)}">${T[['rang', 'imperii', 'epoci', 'despre', 'confid'][n]]}</a>`).join('') + (GA ? `<button class="setari-cookie">${T.cookieuri}</button>` : ''), consent: consent(l), json: JSON.stringify({ ...Object.fromEntries(Object.entries(T).filter(([k]) => !ascuns.includes(k))), pagini: paginiImp, eraUrl: T.ere.map((_, e) => urlEp(l, e)) }).replaceAll('<', '\\u003c'),
   };
   pagini.push(baza[l]);
   write(baza[l] + 'index.html', fs.readFileSync(src('index.html'), 'utf8').replaceAll(/\{\{(\w+)\}\}/g, (_, k) => { assert.ok(typeof acasa[k] === 'string', 'missing text: ' + k); return acasa[k]; }));
@@ -238,6 +234,8 @@ ${ys.length > 1 ? `<section class="w sec"><h2>${T.evolutie}</h2><div class="mt">
 <p class="mt">${T.nota}</p></section>`);
   });
 
+  pagina(l, { titlu: `${T.exact} | ${T.site}`, descriere: T.note[1], urls: doua(q => url(q, 'dirDespre')), era: 4, firimituri: [[T.site, baza[l]], [T.despre, url(l, 'dirDespre')]] },
+`<div class="w erou"><h1 class="mare lung">${T.exact}</h1><div class="text mt">${T.note.map(p => `<p>${p}</p>`).join('')}</div></div>`);
   const urlsC = doua(q => url(q, 'dirConfid'));
   pagina(l, { titlu: `${T.confid} | ${T.site}`, descriere: T.confidText[0], urls: urlsC, era: 2, firimituri: [[T.site, baza[l]], [T.confid, urlsC[l]]] },
     `<div class="w erou"><h1 class="mare lung">${T.confid}</h1><div class="text mt2">${T.confidText.filter((p, i) => GA || (i !== 1 && i !== 2)).map(p => `<p>${p}</p>`).join('')}</div></div>`);

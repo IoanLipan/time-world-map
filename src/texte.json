@@ -11,14 +11,13 @@
   "mareste": "Mărește",
   "micsoreaza": "Micșorează",
   "toata": "Toată harta",
-  "atinge": "Atinge un teritoriu ca să afli cine locuia acolo.",
+  "atinge": "Atinge un teritoriu colorat ca să afli cine locuia acolo. Zonele închise la culoare nu au date pentru anul ales.",
   "top": "Cele mai întinse teritorii",
   "popTitlu": "Câți eram pe Pământ",
-  "popText": "Am avut nevoie de aproape toată istoria ca să ajungem la un miliard, în jurul anului 1800. De la 1 la 7 miliarde au trecut cam 200 de ani. Fiecare bară este o hartă; apasă pe una ca să mergi la ea.",
   "popAlt": "Populația lumii la fiecare dintre cele 48 de hărți",
   "exact": "Cât de exactă este harta",
   "note": [
-   "Culorile deosebesc popoarele, culturile și statele; nu arată rase sau trăsături fizice. Teritoriile stăpânite de un imperiu au culoarea lui. Gri înseamnă că sursa nu are date, nu că zona era goală.",
+   "Culorile deosebesc popoarele, culturile și statele; nu arată rase sau trăsături fizice. Teritoriile stăpânite de un imperiu au culoarea lui. Zonele închise la culoare, care nu se pot alege, înseamnă că sursa nu are date, nu că erau goale.",
    "Harta are 48 de momente, nu fiecare an în parte. Granițele sunt aproximative, mai ales înainte de 1800, iar grupurile de vânători-culegători apar sub nume generale. În sursă, popoarele bantu și austroneziene apar prea devreme în unele zone, iar Madagascarul pare locuit înainte de sosirea oamenilor. Unele nume au rămas în engleză.",
    "Suprafețele sunt calculate din hartă, deci aproximative. Unele state își schimbă numele în sursă de la o epocă la alta, așa că evoluția lor poate fi împărțită între mai multe fișe.",
    "Populația este totalul mondial. Cifrele vechi sunt estimări rotunjite: pentru anul 1, estimările publicate merg de la 150 la 330 de milioane. „Interpolat” înseamnă că sursa nu are anul respectiv, iar valoarea e calculată între cei mai apropiați ani disponibili.",
@@ -52,7 +51,6 @@
   "populatia": "Populația lumii: ≈ {}",
   "interpolat": "interpolat",
   "uscat": "{}% din uscat",
-  "faraDate": "Sursa nu are date despre această zonă în anul ales.",
   "inchide": "Închide fișa",
   "sub": "În {an}, sub stăpânirea: <b>{g}</b>. Cifrele de mai jos sunt pentru {g}.",
   "in": "În {}",
@@ -155,15 +153,6 @@
    "Nota noastră: cât de bine funcționa statul.",
    "Nota noastră: cât din el se mai simte azi."
   ],
-  "primT": "Cel mai bun imperiu? Depinde la ce",
-  "primC": [
-   "Cel mai mare",
-   "Cei mai mulți oameni",
-   "Cel mai longeviv",
-   "Cea mai bună știință",
-   "Primul în total"
-  ],
-  "primB": "Vezi tot clasamentul",
   "perk": "Atuul",
   "fapt": "Știai că",
   "umbra": "Partea întunecată",
@@ -189,10 +178,13 @@
   "credite": "Imagini",
   "info": "Informații despre anul ales",
   "filaAn": "Perioada",
-  "filaTop": "Cele mai mari",
+  "filaTop": "Top",
   "filaPop": "Popoare",
   "panou": "Mărește panoul",
-  "eraPag": "Mai mult despre: {}"
+  "eraPag": "Mai mult despre: {}",
+  "filaMai": "Mai mult",
+  "despre": "Despre hartă",
+  "dirDespre": "despre"
  },
  "en": {
   "lang": "en",
@@ -206,14 +198,13 @@
   "mareste": "Zoom in",
   "micsoreaza": "Zoom out",
   "toata": "Whole map",
-  "atinge": "Select a territory to find out who lived there.",
+  "atinge": "Select a coloured territory to find out who lived there. Dark areas have no data for the chosen year.",
   "top": "Largest territories",
   "popTitlu": "How many people were alive",
-  "popText": "It took almost all of history to reach one billion, around 1800. Going from 1 to 7 billion took about 200 years. Each bar is one map; select one to go there.",
   "popAlt": "World population at each of the 48 maps",
   "exact": "How accurate is the map?",
   "note": [
-   "Colours separate peoples, cultures and states; they do not show race or physical traits. Territories ruled by an empire share its colour. Grey means the source has no data, not that the area was empty.",
+   "Colours separate peoples, cultures and states; they do not show race or physical traits. Territories ruled by an empire share its colour. Dark areas, which cannot be selected, mean the source has no data, not that they were empty.",
    "The map has 48 moments, not every single year. Borders are approximate, especially before 1800, and hunter-gatherer groups appear under general names. In the source, Bantu and Austronesian peoples appear too early in some areas, and Madagascar looks inhabited before people arrived.",
    "Areas are computed from the map, so they are approximate. Some states change name in the source from one era to another, so their history may be split across several cards.",
    "Population is the world total. Old figures are rounded estimates: for the year 1, published estimates range from 150 to 330 million. “Interpolated” means the source lacks that year and the value is calculated from the nearest available years.",
@@ -247,7 +238,6 @@
   "populatia": "World population: ≈ {}",
   "interpolat": "interpolated",
   "uscat": "{}% of the world's land",
-  "faraDate": "The source has no data for this area in the chosen year.",
   "inchide": "Close card",
   "sub": "In {an}, ruled by: <b>{g}</b>. The figures below are for {g}.",
   "in": "In {}",
@@ -350,15 +340,6 @@
    "Our rating: how well the state worked.",
    "Our rating: how much of it we still feel today."
   ],
-  "primT": "The best empire? Depends at what",
-  "primC": [
-   "Largest",
-   "Most people",
-   "Longest-lived",
-   "Best at science",
-   "Best overall"
-  ],
-  "primB": "See the full ranking",
   "perk": "Its edge",
   "fapt": "Fun fact",
   "umbra": "The dark side",
@@ -384,9 +365,12 @@
   "credite": "Pictures",
   "info": "About the chosen year",
   "filaAn": "The period",
-  "filaTop": "Largest",
+  "filaTop": "Top",
   "filaPop": "Peoples",
   "panou": "Expand the panel",
-  "eraPag": "More about: {}"
+  "eraPag": "More about: {}",
+  "filaMai": "More",
+  "despre": "About the map",
+  "dirDespre": "about"
  }
 }
