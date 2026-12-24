@@ -14,6 +14,7 @@ An interactive historical atlas in English and Romanian (*Harta popoarelor lumii
 - **World population** for each step, with a clickable chart
 - **Shareable links**, for example `/en/#1279/Mongol%20Empire`
 - **Pages for search engines:** 84 empires and peoples and 5 eras, each in both languages, plus a sitemap
+- **Empire ranking** (`/en/ranking/`): 30 empires on 10 measures, with perks, fun facts, a dark side and a head-to-head comparison
 - **Google Analytics**, optional and loaded only after the visitor accepts
 
 ## Run locally
@@ -53,6 +54,9 @@ Add the site in [Google Search Console](https://search.google.com/search-console
 | `src/index.html`, `src/style.css`, `src/app.js` | The interactive map |
 | `src/consent.js` | Cookie banner and Analytics |
 | `src/texte.json` | Interface and page texts in both languages |
+| `src/clasament.json` | Ranking data: published areas, dates, population shares, our own 1-10 ratings and texts |
+| `src/rang.js` | Ranking sort and comparison |
+| `src/img/`, `src/fonts/` | Period maps (credits in the page footer) and the self-hosted Schibsted Grotesk font (OFL) |
 | `src/d/bc*.json`, `src/d/ad*.json` | Borders for each year (TopoJSON) |
 | `src/d/momente.json` | Year, population, and Romanian captions and regional facts |
 | `src/d/fise.json` | Romanian descriptions; each one also gets its own page |
