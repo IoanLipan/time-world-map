@@ -1,159 +1,88 @@
 <!DOCTYPE html>
-<html lang="ro"><head><meta charset="utf-8">
+<html lang="ro">
+<head>
+<meta charset="utf-8">
 <title>Harta popoarelor lumii</title>
-<meta name="claude:search" content="Hartă istorică interactivă a lumii, în română, cu popoare, culturi și state colorate de la 5000 î.Hr. până în 2010. Un slider schimbă anul, un buton derulează istoria, populația mondială apare lângă fiecare an, iar o atingere pe hartă arată numele și suprafața. Atlas istoric pe fond albastru petrol, cu zoom și listă a celor mai întinse teritorii.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Atlas istoric interactiv: 7.000 de ani de popoare, imperii și state pe o singură hartă, din 5000 î.Hr. până în 2010.">
+<meta name="theme-color" content="#12394a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Harta popoarelor lumii">
+<meta property="og:description" content="7.000 de ani de popoare, imperii și state pe o singură hartă.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@600&display=swap">
-<style>
-:root{color-scheme:dark;--sea:#12394a;--deep:#0b2833;--line:#2c5968;--ink:#f4f1e4;--soft:#b9cdd0;--hot:#f0cf65}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,#an{font-family:Alegreya,Georgia,serif;font-weight:600;margin:0}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.w{max-width:1240px;margin:auto;padding-inline:16px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-header{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px;padding-block:18px 10px;align-items:end}
-h1{font-size:19px;color:var(--soft)}#an{font-size:clamp(44px,8vw,72px);line-height:1;color:var(--ink);white-space:nowrap}
-#po{color:var(--hot);font-weight:700;font-size:20px;line-height:1.3;margin-top:4px}#po small{font-size:15px;font-weight:400;color:var(--soft)}
-#ce{margin:0;min-height:4.35em;max-width:62ch}
-@media(min-width:760px){#ce{min-height:3em}header{grid-template-columns:auto minmax(0,1fr)}h1{grid-column:1/-1}}
-#h{position:relative;background:var(--deep)}canvas{display:block;width:100%;cursor:grab}
-#zoom{position:absolute;left:8px;bottom:8px;display:flex;gap:6px}#zoom button{background:#0b2833e0;border-radius:8px;font-size:20px;line-height:1}
-#info{padding-block:10px;min-height:48px;color:var(--soft)}#info b{color:var(--ink);font-size:19px}
-#info i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px}
-</style>
-<header class="w"><h1>Harta popoarelor lumii</h1><div><div id="an">1 î.Hr.</div><div id="po"></div></div><p id="ce"></p></header>
-<div id="h"><canvas id="c" role="img" aria-label="Harta lumii în anul ales"></canvas><div id="zoom"><button id="zp" aria-label="Mărește">+</button><button id="zm" aria-label="Micșorează">−</button><button id="zr" aria-label="Toată harta">⤢</button></div></div>
-<div class="w" id="info" aria-live="polite">Atinge un teritoriu ca să vezi cine locuia acolo.</div>
-<style>
-#ctl{position:sticky;bottom:0;background:var(--deep);padding-block:6px max(8px,env(safe-area-inset-bottom,0px));z-index:2}
-#row{display:flex;align-items:center;gap:6px}#row button{flex:none;font-size:20px}#play{background:var(--hot);color:#12242b;border-radius:50%}
-#s{flex:1;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none}
-#s::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}#s::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
-#s::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--hot)}#s::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--hot)}
-#ere{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}#ere button{flex:none;padding:0 12px;border-radius:8px;color:var(--soft);font-size:16px}#ere [aria-pressed=true]{background:var(--line);color:var(--ink);font-weight:700}
-</style>
-<div id="ctl"><div class="w"><div id="ere"></div><div id="row"><button id="pv" aria-label="Harta anterioară">‹</button><input id="s" type="range" min="0" step="1" aria-label="Anul"><button id="nx" aria-label="Harta următoare">›</button><button id="play" aria-label="Pornește derularea">▶</button></div></div></div>
-<style>
-main{padding-block:28px 40px}h2{font-size:26px;margin-bottom:10px}
-#top{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:2px 28px}
-#top button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;padding:8px 0;align-content:center}#top small{font-size:15px;color:var(--soft)}
-#top u{grid-column:1/-1;height:8px;border-radius:2px;text-decoration:none}
-#note{margin-top:32px;color:var(--soft);max-width:68ch}#note a{color:var(--hot)}
-</style>
-<main class="w"><h2>Cele mai întinse teritorii</h2><div id="top"></div>
-<div id="note"><p>Culorile deosebesc popoarele, culturile și statele; nu arată rase sau trăsături fizice. Teritoriile stăpânite de un imperiu au culoarea lui. Gri înseamnă zonă locuită sau nu, dar fără date în sursă.</p>
-<p>Harta are 48 de momente, nu fiecare an în parte. Granițele sunt aproximative, mai ales înainte de 1800, iar grupurile de vânători-culegători apar sub nume generale. În sursă, popoarele bantu și austroneziene apar prea devreme în unele zone, iar Madagascarul pare locuit înainte de sosirea oamenilor. Unele nume au rămas în engleză.</p>
-<p>Populația este totalul mondial, nu al teritoriilor colorate. Cifrele vechi sunt estimări rotunjite: pentru anul 1, estimările publicate merg de la 150 la 330 de milioane. „Interpolat” înseamnă că sursa nu are anul respectiv și valoarea e calculată între cei mai apropiați ani disponibili. Date: <a href="https://ourworldindata.org/grapher/population">Our World in Data</a>, din HYDE 3.3, Gapminder și ONU.</p>
-<p>Hărți: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik și colaboratorii, licență GPL-3.0; geometrii simplificate, nume traduse și câteva etichete corectate.</p></div></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script>{
-const Y=[
-[-5000,'Agricultura e deja răspândită în Orientul Apropiat, în China și în părți din Europa. Încă nu există state.',19],
-[-4000,'În Mesopotamia cresc primele așezări mari, din care se vor naște orașele sumeriene.',29],
-[-3000,'Apar scrierea și primele state, în Sumer și în Egipt. Pe Coasta Perului se dezvoltă Norte Chico.',45],
-[-2000,'Orașele din valea Indusului sunt aproape de sfârșit. În Creta înfloresc minoicii, iar în Egipt începe Regatul Mijlociu.',73],
-[-1500,'Egiptul Regatului Nou și hitiții se ridică drept mari puteri. În China domnește dinastia Shang.',90,1],
-[-1000,'După prăbușirea lumii bronzului, se afirmă fenicienii și arameii. În China începe epoca Zhou.',110.0],
-[-700,'Asiria domină Orientul Apropiat, iar grecii întemeiază colonii în sudul Italiei și în Sicilia.',140.0,1],
-[-500,'Imperiul Persan se întinde din Egipt și Tracia până la Indus. Roma tocmai a devenit republică.',160.0,1],
-[-400,'Atena a pierdut războiul cu Sparta. China se află în perioada Statelor Combatante.',170.0,1],
-[-323,'Moare Alexandru cel Mare. Imperiul lui ajunge din Macedonia până la Indus.',180.0,1],
-[-300,'Generalii lui Alexandru i-au împărțit imperiul. În India crește Imperiul Maurya.',190.0,1],
-[-200,'Roma tocmai a învins Cartagina a doua oară. Dinastia Han a reunit China.',200.0,1],
-[-100,'Roma controlează mare parte din Mediterana. Drumul Mătăsii leagă China Han de Asia Centrală.',220.0,1],
-[-1,'Augustus conduce Imperiul Roman. Parții stăpânesc Persia, iar dinastia Han stăpânește China.',230.0],
-[100,'Traian este împărat la Roma. Peste câțiva ani va cuceri Dacia.',240.0],
-[200,'Roma, parții, kușanii și Han formează un lanț de imperii din Atlantic până la Pacific.',240.0],
-[300,'Imperiul Roman este împărțit între patru conducători: tetrarhia lui Dioclețian.',230.0],
-[400,'Imperiul Roman este împărțit în două. Hunii împing popoarele germanice spre vest.',240.0],
-[500,'Imperiul Roman de Apus a căzut în 476. Regate germanice îi iau locul.',250.0],
-[600,'Avarii și slavii ajung la Dunăre. Dinastia Sui a reunit China.',270.0],
-[700,'Califatul Omeiad s-a extins fulgerător, din Africa de Nord până în Asia Centrală.',280.0],
-[800,'Carol cel Mare este încoronat împărat. La Bagdad domnesc Abbasizii.',290.0],
-[900,'Maghiarii tocmai s-au așezat în Câmpia Panonică. Imperiul Carolingian s-a destrămat.',310.0],
-[1000,'Rusia Kieveană este creștină, vikingii ating America de Nord, iar China este condusă de dinastia Song.',320.0],
-[1100,'Prima cruciadă a cucerit Ierusalimul. Cumanii domină stepele de la nordul Mării Negre.',400.0],
-[1200,'Temüjin unește triburile mongole; în 1206 va deveni Ginghis Han.',440.0],
-[1279,'Kubilai Han termină cucerirea Chinei Song. Mongolii stăpânesc mare parte din Eurasia.',450.0,1],
-[1300,'Imperiul Mongol s-a împărțit în patru hanate. În Anatolia apar otomanii.',460.0],
-[1400,'Timur Lenk cucerește Asia Centrală și Persia. În China domnește dinastia Ming, din 1368.',440.0],
-[1500,'Columb a ajuns în Caraibe de câțiva ani. Aztecii și incașii sunt aproape de apogeu.',503],
-[1530,'Spaniolii au cucerit Imperiul Aztec și se îndreaptă spre incași. Otomanii au ajuns la porțile Vienei.',510,1],
-[1600,'Spania și Portugalia au imperii mondiale. Mihai Viteazul unește pentru scurt timp cele trei țări române.',516],
-[1650,'Dinastia Qing a cucerit Beijingul. Rușii au ajuns la Pacific.',550,1],
-[1700,'Imperiul Mogul este aproape de întinderea maximă. Începe Marele Război al Nordului.',595],
-[1715,'S-a încheiat Războiul de Succesiune la Tronul Spaniei. Rusia lui Petru cel Mare devine putere europeană.',630,1],
-[1783,'Marea Britanie recunoaște independența Statelor Unite. Rusia anexează Crimeea.',910,1],
-[1800,'Napoleon conduce Franța. Imperiul Qing este aproape de întinderea maximă.',983],
-[1815,'Napoleon pierde la Waterloo, iar Congresul de la Viena redesenează Europa.',1052],
-[1880,'România este independentă din 1877. Împărțirea Africii între puterile europene stă să se accelereze.',1415],
-[1900,'Aproape toată Africa este colonizată. Imperiul Britanic este cel mai întins din lume.',1627],
-[1914,'Începe Primul Război Mondial. Patru imperii vor dispărea până la sfârșitul lui sau curând după.',1817],
-[1920,'Austro-Ungaria a dispărut, România Mare este recunoscută, iar în Rusia se poartă războiul civil.',1895],
-[1930,'Criza economică lovește lumea. Mare parte din Africa și din Asia de Sud rămâne sub stăpânire colonială.',2072],
-[1938,'Germania anexează Austria și regiunea sudetă. Japonia a invadat China.',2248],
-[1945,'Se încheie Al Doilea Război Mondial. Germania și Japonia sunt ocupate.',2385],
-[1960,'Anul Africii: 17 țări africane își câștigă independența.',3015],
-[1994,'URSS și Iugoslavia s-au destrămat. În Africa de Sud se încheie apartheidul.',5676],
-[2010,'Lumea apropiată de cea de azi. Sudanul de Sud va deveni independent în 2011.',7022]];
-const E=[['Începuturi',-5000],['Antichitate',-1000],['Evul Mediu',500],['Epoca modernă',1500],['Epoca contemporană',1800]];
-const PAL=['#e2664f','#e9a23b','#f0cf65','#9dbb61','#5fa777','#57b3a6','#7fc4d6','#6b93d1','#a593d8','#c983bd','#e99aa8','#c9a27a','#cd8350','#ded6b0'],GRI='#44636c';
-const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),ani=y=>y<0?-y+' î.Hr.':y<1000?y+' d.Hr.':''+y;
-const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),km=a=>a>=1e6?(a/1e6).toFixed(1).replace('.',',')+' mil. km²':Math.max(1,Math.round(a/1e3)).toLocaleString('ro')+' mii km²';
-const lume=m=>'Populația lumii: ≈ '+(m>=1000?(m/1000).toFixed(2).replace('.',',')+' miliarde':m+' mil.');
-const prj=d3.geoEqualEarth().scale(180).translate([0,0]).rotate([0,0]);
-const X0=prj([-168,62])[0]-6,X1=prj([179,-38])[0]+4,T0=prj([0,83])[1],T1=prj([0,-56])[1];
-let col={},cache={},cur=null,sel=null,i=0,W=0,H=0,R=1,z=d3.zoomIdentity,timer=0,tok=0;
-const culoare=g=>g?PAL[col[g]??0]:GRI;
-function eticheta(ring){ // cel mai lat segment orizontal din interior
- let y0=1e9,y1=-1e9;for(const p of ring){y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
- let b=[0,0,0];for(let k=1;k<12;k++){const y=y0+(y1-y0)*k/12,xs=[];for(let j=1;j<ring.length;j++){const a=ring[j-1],c=ring[j];if((a[1]>y)!==(c[1]>y))xs.push(a[0]+(y-a[1])/(c[1]-a[1])*(c[0]-a[0]))}
-  xs.sort((m,n)=>m-n);for(let j=1;j<xs.length;j+=2){const w=(xs[j]-xs[j-1])*(1-Math.abs(k-6)/14);if(w>b[2])b=[(xs[j]+xs[j-1])/2,y,w]}}
- return b}
-function load(k){const y=Y[k][0];return cache[y]??=fetch('d/'+(y<0?'bc'+-y:'ad'+y)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(t=>{
- const fs=topojson.feature(t,t.objects.m).features.filter(f=>f.geometry).map(f=>{const p=new Path2D();let best=null,ba=0;
-  const pol=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
-  for(const po of pol)po.forEach((r,q)=>{const s=r.map(c=>prj(c));s.forEach((c,j)=>j?p.lineTo(c[0],c[1]):p.moveTo(c[0],c[1]));p.closePath();if(!q){const a=Math.abs(d3.polygonArea(s));if(a>ba){ba=a;best=s}}});
-  const n=f.properties.n;return{n,g:f.properties.g||n,a:f.properties.a,p,l:n&&best?eticheta(best):null}});
- fs.sort((a,b)=>b.a-a.a);
- const m=d3.rollups(fs.filter(f=>f.n),v=>d3.sum(v,f=>f.a),f=>f.g).sort((a,b)=>b[1]-a[1]);return{fs,m,t:topojson.mesh(t,t.objects.m,(a,b)=>a!==b)}}).catch(e=>{delete cache[y];throw e})}
-function baza(){const s=Math.min(W/(X1-X0),H/(T1-T0));return[s,W/2-s*(X0+X1)/2,H/2-s*(T0+T1)/2]}
-let raf=0;const draw=()=>{raf||=requestAnimationFrame(()=>{raf=0;pict()})};
-function pict(){if(!cur||!W)return;const[s,ox,oy]=baza(),k=s*z.k,tx=z.x+z.k*ox,ty=z.y+z.k*oy;
- x.setTransform(R,0,0,R,0,0);x.fillStyle='#0b2833';x.fillRect(0,0,W,H);
- x.setTransform(R*k,0,0,R*k,R*tx,R*ty);x.lineJoin='round';
- for(const f of cur.fs){x.globalAlpha=sel&&sel!==f.g?.4:1;x.fillStyle=culoare(f.g);x.fill(f.p,'evenodd');x.globalAlpha=1;x.strokeStyle=f.n?'#12394a':GRI;x.lineWidth=.6/k;x.stroke(f.p)}
- if(sel){x.strokeStyle='#fff';x.lineWidth=1.6/k;for(const f of cur.fs)if(f.g===sel)x.stroke(f.p)}
- x.setTransform(R,0,0,R,0,0);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#10242c';const box=[];
- for(const f of cur.fs){if(!f.l||sel&&sel!==f.g)continue;const cx=f.l[0]*k+tx,cy=f.l[1]*k+ty,w=f.l[2]*k*.94;if(w<26||cx<0||cx>W||cy<0||cy>H)continue;
-  const ws=f.n.split(' ');let L=[f.n];const F=q=>`700 ${q}px "Alegreya Sans",sans-serif`;x.font=F(10);let tw=x.measureText(f.n).width;
-  if(ws.length>1&&tw>w*.8){let bm=1e9;for(let j=1;j<ws.length;j++){const a=ws.slice(0,j).join(' '),b=ws.slice(j).join(' '),m=Math.max(x.measureText(a).width,x.measureText(b).width);if(m<bm){bm=m;L=[a,b]}}tw=bm}
-  const q=Math.min(19,10*w/tw);if(q<10)continue;const hw=tw*q/20+2,hh=q*L.length*.52;
-  if(box.some(b=>Math.abs(b[0]-cx)<b[2]+hw&&Math.abs(b[1]-cy)<b[3]+hh))continue;box.push([cx,cy,hw,hh]);x.font=F(q);x.lineWidth=2.5;x.strokeStyle='#f4f1e4b0';L.forEach((t,j)=>x.strokeText(t,cx,cy+(j-(L.length-1)/2)*q));L.forEach((t,j)=>x.fillText(t,cx,cy+(j-(L.length-1)/2)*q))}}
-function info(f){$('info').innerHTML=f?`<i style="background:${culoare(f.g)}"></i><b>${esc(f.n||'Fără date')}</b>${f.n&&f.g!==f.n?', sub stăpânirea: '+esc(f.g):''}${f.n?' · ≈ '+km(f.a):''}`:'Atinge un teritoriu ca să vezi cine locuia acolo.'}
-function lista(){const m=cur.m.slice(0,12),mx=m[0]?.[1]||1;$('top').innerHTML=m.map(([g,a],j)=>`<button data-j="${j}"><span>${esc(g)}</span><small>≈ ${km(a)}</small><u style="width:${a/mx*100}%;background:${culoare(g)}"></u></button>`).join('')}
-function show(k){i=Math.max(0,Math.min(Y.length-1,k));const[y,t,p,q]=Y[i],me=++tok;$('s').value=i;$('s').setAttribute('aria-valuetext',ani(y));$('an').textContent=ani(y);$('ce').textContent=t;$('po').innerHTML=lume(p)+(q?' <small>(interpolat)</small>':'');
- let e=0;E.forEach((q,j)=>{if(y>=q[1])e=j});[...$('ere').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===e));const eb=$('ere').children[e];$('ere').scrollLeft=eb.offsetLeft-$('ere').offsetLeft-16;
- return load(i).then(d=>{if(me!==tok)return;cur=d;sel=null;info();lista();draw();for(const n of[i+1,i-1])if(Y[n])load(n).catch(()=>{})}).catch(()=>{if(me===tok)$('info').textContent='Harta acestui an nu s-a încărcat. Încearcă din nou.'})}
-function stop(){clearTimeout(timer);timer=0;$('play').textContent='▶';$('play').setAttribute('aria-label','Pornește derularea')}
-function pas(){timer=setTimeout(()=>show(i+1).then(()=>{if(timer)i<Y.length-1?pas():stop()}),1800)}
-$('play').onclick=()=>{if(timer)return stop();$('play').textContent='❚❚';$('play').setAttribute('aria-label','Oprește derularea');if(i===Y.length-1)show(0);pas()};
-$('s').max=Y.length-1;$('s').oninput=e=>{stop();show(+e.target.value)};$('pv').onclick=()=>{stop();show(i-1)};$('nx').onclick=()=>{stop();show(i+1)};
-$('ere').innerHTML=E.map(e=>`<button>${e[0]}</button>`).join('');[...$('ere').children].forEach((b,j)=>b.onclick=()=>{stop();show(Y.findIndex(q=>q[0]>=E[j][1]))});
-$('top').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=cur.m[b.dataset.j];sel=sel===m[0]?null:m[0];info(sel&&{n:m[0],g:m[0],a:m[1]});draw();$('h').scrollIntoView({block:'nearest'})};
-const zm=d3.zoom().scaleExtent([1,16]).filter(e=>e.type==='wheel'?e.ctrlKey||z.k>1||e.metaKey:!e.button&&!(e.type==='touchstart'&&e.touches.length<2&&z.k===1)).on('zoom',e=>{z=e.transform;cv.style.touchAction=z.k>1?'none':'pan-y';draw()});
-const D=d3.select(cv).call(zm);cv.style.touchAction='pan-y';
-$('zp').onclick=()=>D.call(zm.scaleBy,1.7);$('zm').onclick=()=>D.call(zm.scaleBy,1/1.7);$('zr').onclick=()=>D.call(zm.transform,d3.zoomIdentity);
-cv.addEventListener('click',e=>{if(!cur)return;const[s,ox,oy]=baza(),k=s*z.k,b=cv.getBoundingClientRect(),px=(e.clientX-b.left-z.x-z.k*ox)/k,py=(e.clientY-b.top-z.y-z.k*oy)/k;x.setTransform(1,0,0,1,0,0);
- const f=cur.fs.findLast(f=>x.isPointInPath(f.p,px,py,'evenodd'));sel=f&&f.n&&sel!==f.g?f.g:null;info(f);draw()});
-const ro=new ResizeObserver(()=>{W=$('h').clientWidth;H=Math.round(Math.max(230,Math.min(W*(T1-T0)/(X1-X0)+12,innerHeight*.72)));R=Math.min(3,devicePixelRatio||1);cv.style.height=H+'px';cv.width=W*R;cv.height=H*R;zm.extent([[0,0],[W,H]]).translateExtent([[0,0],[W,H]]);draw()});ro.observe($('h'));
-document.fonts?.ready.then(draw);
-window.claude?.hot?.snapshot?.(()=>({i}));
-const start=d=>fetch('d/culori.json').then(r=>r.json()).then(c=>{col=c;return show(d?.i??15)}).catch(()=>$('info').textContent='Harta nu s-a încărcat. Reîncarcă pagina.');
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
-}</script></body></html>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" integrity="sha384-su5kReKyYlIFrI62mbQRKXHzFobMa7BHp1cK6julLPbnYcCW9NIZKJiTODjLPeDh" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="w">
+  <div id="bar">
+    <h1>Harta popoarelor lumii</h1>
+    <form id="cauta" role="search">
+      <input id="q" type="search" list="nume" autocomplete="off" placeholder="Caută un popor sau un stat" aria-label="Caută un popor sau un stat">
+      <datalist id="nume"></datalist>
+    </form>
+  </div>
+  <div><div id="an">1 î.Hr.</div><div id="po"></div></div>
+  <p id="ce"></p>
+</header>
+
+<div id="h">
+  <canvas id="c" role="img" aria-label="Harta lumii în anul ales"></canvas>
+  <div id="tip" hidden></div>
+  <div id="zoom">
+    <button id="zp" aria-label="Mărește">+</button>
+    <button id="zm" aria-label="Micșorează">−</button>
+    <button id="zr" aria-label="Toată harta">⤢</button>
+  </div>
+</div>
+
+<main>
+  <section class="w" id="fisa" aria-live="polite">
+    <p>Atinge un teritoriu ca să afli cine locuia acolo.</p>
+  </section>
+
+  <section id="atunci"><div class="w">
+    <h2>În același timp, în lume</h2>
+    <div id="lume"></div>
+  </div></section>
+
+  <section class="w">
+    <h2>Cele mai întinse teritorii</h2>
+    <div id="top"></div>
+  </section>
+
+  <section class="w">
+    <h2>Câți oameni trăiau pe Pământ</h2>
+    <p class="sub">Omenirea a avut nevoie de aproape toată istoria ca să ajungă la un miliard, în jurul anului 1800. De la 1 la 7 miliarde au trecut cam 200 de ani. Atinge graficul ca să sari la acel an.</p>
+    <svg id="graf" role="img" aria-label="Populația lumii din 5000 î.Hr. până în 2010"></svg>
+  </section>
+
+  <section class="w" id="note">
+    <h2>Cât de exactă este harta</h2>
+    <p>Culorile deosebesc popoarele, culturile și statele; nu arată rase sau trăsături fizice. Teritoriile stăpânite de un imperiu au culoarea lui. Gri înseamnă că sursa nu are date, nu că zona era goală.</p>
+    <p>Harta are 48 de momente, nu fiecare an în parte. Granițele sunt aproximative, mai ales înainte de 1800, iar grupurile de vânători-culegători apar sub nume generale. În sursă, popoarele bantu și austroneziene apar prea devreme în unele zone, iar Madagascarul pare locuit înainte de sosirea oamenilor. Unele nume au rămas în engleză.</p>
+    <p>Suprafețele sunt calculate din hartă, deci aproximative. Unele state își schimbă numele în sursă de la o epocă la alta, așa că evoluția lor poate fi împărțită între mai multe fișe.</p>
+    <p>Populația este totalul mondial. Cifrele vechi sunt estimări rotunjite: pentru anul 1, estimările publicate merg de la 150 la 330 de milioane. „Interpolat” înseamnă că sursa nu are anul respectiv, iar valoarea e calculată între cei mai apropiați ani disponibili.</p>
+    <p>Hărți: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik și colaboratorii, licență GPL-3.0; geometrii simplificate, nume traduse și câteva etichete corectate. Populație: <a href="https://ourworldindata.org/grapher/population">Our World in Data</a>, din HYDE 3.3, Gapminder și ONU. Codul este pe <a href="https://github.com/IoanLipan/time-world-map">GitHub</a>.</p>
+  </section>
+</main>
+
+<div id="ctl"><div class="w">
+  <div id="ere"></div>
+  <div id="row">
+    <button id="pv" aria-label="Harta anterioară">‹</button>
+    <input id="s" type="range" min="0" step="1" aria-label="Anul">
+    <button id="nx" aria-label="Harta următoare">›</button>
+    <button id="play" aria-label="Pornește derularea">▶</button>
+  </div>
+</div></div>
+<noscript>Harta are nevoie de JavaScript.</noscript>
+</body>
+</html>

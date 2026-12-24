@@ -1,0 +1,12 @@
+{
+  "name": "time-world-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive historical atlas: peoples, empires and states from 5000 BCE to 2010",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "check": "node --check app.js && node scripts/istoric.mjs"
+  }
+}
