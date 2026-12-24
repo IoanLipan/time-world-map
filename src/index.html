@@ -1,0 +1,71 @@
+{{head}}
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" integrity="sha384-su5kReKyYlIFrI62mbQRKXHzFobMa7BHp1cK6julLPbnYcCW9NIZKJiTODjLPeDh" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="w">
+  <div id="bar">
+    <h1>{{site}}</h1>
+    <a id="limba" href="{{altUrl}}" hreflang="{{altLang}}" lang="{{altLang}}">{{altaLimba}}</a>
+    <form id="cauta" role="search">
+      <input id="q" type="search" list="nume" autocomplete="off" placeholder="{{cauta}}" aria-label="{{cauta}}">
+      <datalist id="nume"></datalist>
+    </form>
+  </div>
+  <div><div id="an">&nbsp;</div><div id="po"></div></div>
+  <p id="ce"></p>
+</header>
+
+<div id="h">
+  <canvas id="c" role="img" aria-label="{{hartaAlt}}"></canvas>
+  <div id="tip" hidden></div>
+  <div id="zoom">
+    <button id="zp" aria-label="{{mareste}}">+</button>
+    <button id="zm" aria-label="{{micsoreaza}}">−</button>
+    <button id="zr" aria-label="{{toata}}">⤢</button>
+  </div>
+</div>
+
+<main>
+  <section class="w" id="fisa" aria-live="polite">
+    <p>{{atinge}}</p>
+  </section>
+
+  <section id="atunci"><div class="w">
+    <h2>{{atunci}}</h2>
+    <div id="lume"></div>
+  </div></section>
+
+  <section class="w">
+    <h2>{{top}}</h2>
+    <div id="top"></div>
+  </section>
+
+  <section class="w">
+    <h2>{{popTitlu}}</h2>
+    <p class="sub">{{popText}}</p>
+    <svg id="graf" role="img" aria-label="{{popAlt}}"></svg>
+  </section>
+
+  <section class="w" id="note">
+    <h2>{{exact}}</h2>
+{{note}}
+  </section>
+{{linkuri}}
+</main>
+
+<div id="ctl"><div class="w">
+  <div id="ere"></div>
+  <div id="row">
+    <button id="pv" aria-label="{{anterioara}}">‹</button>
+    <input id="s" type="range" min="0" step="1" aria-label="{{anul}}">
+    <button id="nx" aria-label="{{urmatoare}}">›</button>
+    <button id="play" aria-label="{{porneste}}">▶</button>
+  </div>
+</div></div>
+<noscript>{{js}}</noscript>
+<script type="application/json" id="t">{{json}}</script>
+{{consent}}
+</body>
+</html>

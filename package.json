@@ -6,7 +6,11 @@
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
-    "start": "npx serve .",
-    "check": "node --check app.js && node scripts/istoric.mjs"
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && npx serve dist",
+    "check": "node --check src/app.js && node scripts/istoric.mjs && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

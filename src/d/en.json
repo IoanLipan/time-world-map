@@ -1,0 +1,972 @@
+{
+ "nume": {
+  "Cipru": "Cyprus",
+  "Croația": "Croatia",
+  "Suedia": "Sweden",
+  "Franța": "France",
+  "Polonia": "Poland",
+  "Norvegia": "Norway",
+  "Ungaria": "Hungary",
+  "Danemarca": "Denmark",
+  "Portugalia": "Portugal",
+  "Etiopia": "Ethiopia",
+  "Lituania": "Lithuania",
+  "Maroc": "Morocco",
+  "Japonia": "Japan",
+  "Filipine": "Philippines",
+  "Papua-Noua Guinee": "Papua New Guinea",
+  "Cambodgia": "Cambodia",
+  "Spania": "Spain",
+  "Țările de Jos": "Netherlands",
+  "Luxemburg": "Luxembourg",
+  "Regatul Unit": "United Kingdom",
+  "Egipt": "Egypt",
+  "Muntenegru": "Montenegro",
+  "Martinica": "Martinique",
+  "Saint-Barthélemy": "St. Barthélemy",
+  "Afganistan": "Afghanistan",
+  "Guadelupa": "Guadeloupe",
+  "Elveția": "Switzerland",
+  "Republica Dominicană": "Dominican Republic",
+  "Guyana Franceză": "French Guiana",
+  "Brazilia": "Brazil",
+  "Columbia": "Colombia",
+  "Islanda": "Iceland",
+  "Belgia": "Belgium",
+  "Groenlanda": "Greenland",
+  "Mexic": "Mexico",
+  "Mozambic": "Mozambique",
+  "România": "Romania",
+  "Grecia": "Greece",
+  "Italia": "Italy",
+  "Germania": "Germany",
+  "Africa de Sud": "South Africa",
+  "Noua Zeelandă": "New Zealand",
+  "Azerbaidjan": "Azerbaijan",
+  "Kuweit": "Kuwait",
+  "Eritreea": "Eritrea",
+  "Rusia": "Russia",
+  "Libia": "Libya",
+  "Letonia": "Latvia",
+  "Guineea-Bissau": "Guinea-Bissau",
+  "Ucraina": "Ukraine",
+  "Finlanda": "Finland",
+  "Turcia": "Turkey",
+  "Irlanda": "Ireland",
+  "Arabia Saudită": "Saudi Arabia",
+  "Noua Caledonie": "New Caledonia",
+  "Emiratele Arabe Unite": "United Arab Emirates",
+  "Ciad": "Chad",
+  "Republica Centrafricană": "Central African Republic",
+  "Irak": "Iraq",
+  "Siria": "Syria",
+  "Liban": "Lebanon",
+  "Thailanda": "Thailand",
+  "Iordania": "Jordan",
+  "Guineea": "Guinea",
+  "Camerun": "Cameroon",
+  "Indonezia": "Indonesia",
+  "Coreea de Nord": "North Korea",
+  "Coreea de Sud": "South Korea",
+  "Sahara Occidentală": "Western Sahara",
+  "Kazahstan": "Kazakhstan",
+  "Slovacia": "Slovakia",
+  "Bosnia și Herțegovina": "Bosnia and Herzegovina",
+  "Kârgâzstan": "Kyrgyzstan",
+  "Tadjikistan": "Tajikistan",
+  "Guineea Ecuatorială": "Equatorial Guinea",
+  "Cehia": "Czechia",
+  "Aborigeni australieni": "Aboriginal Australians",
+  "Aborigeni tasmanieni": "Aboriginal Tasmanians",
+  "Africa Ecuatorială Franceză": "French Equatorial Africa",
+  "Africa Occidentală Franceză": "French West Africa",
+  "Africa Orientală Britanică": "British East Africa",
+  "Africa Orientală Germană": "German East Africa",
+  "Africa de Sud-Vest": "South West Africa",
+  "Africa de Sud-Vest Germană": "German South West Africa",
+  "Aghlabizi": "Aghlabids",
+  "Agricultori etiopieni": "Ethiopian highland farmers",
+  "Agricultori vest-africani": "West African farmers",
+  "Alani": "Alans",
+  "Algeria franceză": "French Algeria",
+  "Almoravizi": "Almoravids",
+  "Amerindieni arhaici": "Archaic Native Americans",
+  "Anglia": "England",
+  "Anglia și Irlanda": "England and Ireland",
+  "Angola portugheză": "Portuguese Angola",
+  "Arabi": "Arabs",
+  "Arameeni": "Arameans",
+  "Arieni vedici": "Vedic Aryans",
+  "Asiria": "Assyria",
+  "Athabascani": "Athabaskans",
+  "Australia de Sud": "South Australia",
+  "Australia de Vest": "Western Australia",
+  "Austria (Habsburgi)": "Austria (Habsburg)",
+  "Austro-Ungaria": "Austria-Hungary",
+  "Austronezieni": "Austronesians",
+  "Avari": "Avars",
+  "Babilonia": "Babylonia",
+  "Beduini": "Bedouins",
+  "Berberi": "Berbers",
+  "Birmani": "Burmese peoples",
+  "Birmania": "Burma",
+  "Brazilia portugheză": "Portuguese Brazil",
+  "Bulgari": "Bulgars",
+  "Bulgari de pe Volga": "Volga Bulgars",
+  "Burgunzi": "Burgundians",
+  "Califatul Abbasid": "Abbasid Caliphate",
+  "Califatul Almohad": "Almohad Caliphate",
+  "Califatul Fatimid": "Fatimid Caliphate",
+  "Califatul Omeiad": "Umayyad Caliphate",
+  "Califatul Sokoto": "Sokoto Caliphate",
+  "Califatul de Córdoba": "Caliphate of Córdoba",
+  "Cartagina": "Carthage",
+  "Castilia": "Castile",
+  "Cavalerii Teutoni": "Teutonic Knights",
+  "Cehi": "Czechs",
+  "Cehoslovacia": "Czechoslovakia",
+  "Cele 16 Regate": "Sixteen Kingdoms",
+  "Celtiberi": "Celtiberians",
+  "Celți": "Celts",
+  "Chalukya de Vest": "Western Chalukya",
+  "China Ming și Yuanul de Nord": "Ming China and Northern Yuan",
+  "Chinezi": "Early Chinese states",
+  "Cimerieni": "Cimmerians",
+  "Ciprul de Nord": "Northern Cyprus",
+  "Ciukci": "Chukchi",
+  "Civilizația Indusului": "Indus Valley Civilization",
+  "Clanuri rajpute": "Rajput clans",
+  "Cnezate rusești": "Rus' principalities",
+  "Coasta de Fildeș": "Ivory Coast",
+  "Colonia Capului": "Cape Colony",
+  "Compania Indiilor de Est": "East India Company",
+  "Confederația Maratha": "Maratha Confederacy",
+  "Confederația Oirată": "Oirat Confederation",
+  "Congo Belgian": "Belgian Congo",
+  "Congo francez": "French Congo",
+  "Coreea": "Korea",
+  "Coreeni": "Koreans",
+  "Cultivatori de manioc": "Manioc farmers",
+  "Cultivatori de porumb": "Maize farmers",
+  "Cultura Afanasievo": "Afanasievo culture",
+  "Cultura Andronovo": "Andronovo culture",
+  "Cultura Hallstatt (celți)": "Hallstatt culture (Celts)",
+  "Cultura Hopewell": "Hopewell culture",
+  "Cultura Jōmon": "Jōmon culture",
+  "Cultura Karasuk": "Karasuk culture",
+  "Cultura Kelteminar": "Kelteminar culture",
+  "Cultura Yamnaia": "Yamnaya culture",
+  "Cultura Yayoi": "Yayoi culture",
+  "Cultura cardială": "Cardial Ware culture",
+  "Cultura catacombelor": "Catacomb culture",
+  "Cultura cicladică": "Cycladic culture",
+  "Cultura câmpurilor de urne": "Urnfield culture",
+  "Cultura paharelor-pâlnie": "Funnelbeaker culture",
+  "Culturi megalitice": "Megalithic cultures",
+  "Cumani": "Cumans",
+  "Cumani-kipceaci": "Cuman-Kipchaks",
+  "Cușiți": "Cushites",
+  "Danemarca-Norvegia": "Denmark-Norway",
+  "Danezi": "Danes",
+  "Dependențe sasanide": "Sasanian dependencies",
+  "Dravidieni": "Dravidians",
+  "Ducate longobarde": "Lombard duchies",
+  "Principate longobarde": "Lombard principalities",
+  "Egiptul Ptolemeic": "Ptolemaic Egypt",
+  "Emirate buyide": "Buyid emirates",
+  "Emiratele Timuride": "Timurid emirates",
+  "Emiratul Bin Shalan": "Emirate of Bin Shalan",
+  "Emiratul de Córdoba": "Emirate of Córdoba",
+  "Epoca bronzului nordică": "Nordic Bronze Age",
+  "Etiopia italiană": "Italian Ethiopia",
+  "Etrusci": "Etruscans",
+  "Franci": "Franks",
+  "Francia de Est": "East Francia",
+  "Francia de Vest": "West Francia",
+  "Frigieni": "Phrygians",
+  "Germania de Est": "East Germany",
+  "Germania de Vest": "West Germany",
+  "Ghaznavizi": "Ghaznavids",
+  "Guineea Spaniolă": "Spanish Guinea",
+  "Guyana Britanică": "British Guiana",
+  "Guyana Olandeză": "Dutch Guiana",
+  "Göktürci": "Göktürks",
+  "Göktürcii de Vest": "Western Göktürks",
+  "Hafsizi": "Hafsids",
+  "Hanatele din Asia Centrală": "Central Asian khanates",
+  "Hanatul Buhara": "Khanate of Bukhara",
+  "Hanatul Chagatai": "Chagatai Khanate",
+  "Hanatul Crimeii": "Crimean Khanate",
+  "Hanatul Kazah": "Kazakh Khanate",
+  "Hanatul Kazan": "Khanate of Kazan",
+  "Hanatul Khiva": "Khanate of Khiva",
+  "Hanatul Sibir": "Khanate of Sibir",
+  "Hazari": "Khazars",
+  "Hitiți": "Hittites",
+  "Hoarda Albastră": "Blue Horde",
+  "Hoarda Albă": "White Horde",
+  "Hoarda Nogai": "Nogai Horde",
+  "Hoarda de Aur": "Golden Horde",
+  "Hondurasul Britanic": "British Honduras",
+  "Idrisizi": "Idrisids",
+  "Ilhanat": "Ilkhanate",
+  "Iliri": "Illyrians",
+  "Imperiul Angevin": "Angevin Empire",
+  "Imperiul Aztec": "Aztec Empire",
+  "Imperiul Bizantin": "Byzantine Empire",
+  "Imperiul Brazilian": "Empire of Brazil",
+  "Imperiul Carolingian": "Carolingian Empire",
+  "Imperiul Chimú": "Chimú Empire",
+  "Imperiul Fulani": "Fulani Empire",
+  "Imperiul German": "German Empire",
+  "Imperiul Ghana": "Ghana Empire",
+  "Imperiul Gupta": "Gupta Empire",
+  "Imperiul Han": "Han dynasty",
+  "Imperiul Horezm": "Khwarazmian Empire",
+  "Imperiul Hun": "Hunnic Empire",
+  "Imperiul Incaș": "Inca Empire",
+  "Imperiul Japonez": "Empire of Japan",
+  "Imperiul Jin": "Jin dynasty",
+  "Imperiul Khmer": "Khmer Empire",
+  "Imperiul Kușan": "Kushan Empire",
+  "Imperiul Maurya": "Maurya Empire",
+  "Imperiul Ming": "Ming dynasty",
+  "Imperiul Mogul": "Mughal Empire",
+  "Imperiul Mongol": "Mongol Empire",
+  "Imperiul Otoman": "Ottoman Empire",
+  "Imperiul Part": "Parthian Empire",
+  "Imperiul Persan (Ahemenid)": "Achaemenid Persian Empire",
+  "Imperiul Qing": "Qing dynasty",
+  "Imperiul Roman": "Roman Empire",
+  "Imperiul Roman de Apus": "Western Roman Empire",
+  "Imperiul Roman de Răsărit": "Eastern Roman Empire",
+  "Imperiul Rus": "Russian Empire",
+  "Imperiul Safavid": "Safavid Empire",
+  "Imperiul Samanid": "Samanid Empire",
+  "Imperiul Sasanid": "Sasanian Empire",
+  "Imperiul Selgiucid": "Seljuk Empire",
+  "Imperiul Seleucid": "Seleucid Empire",
+  "Imperiul Song": "Song dynasty",
+  "Imperiul Sui": "Sui dynasty",
+  "Imperiul Tang": "Tang dynasty",
+  "Imperiul Tibetan": "Tibetan Empire",
+  "Imperiul Timurid": "Timurid Empire",
+  "Imperiul Tiwanaku": "Tiwanaku Empire",
+  "Imperiul Wari": "Wari Empire",
+  "Imperiul lui Alexandru": "Empire of Alexander the Great",
+  "India Britanică": "British India",
+  "Indiile de Est Olandeze": "Dutch East Indies",
+  "Indochina Franceză": "French Indochina",
+  "Iugoslavia": "Yugoslavia",
+  "Japonia (Fujiwara)": "Japan (Fujiwara)",
+  "Japonia (Kamakura)": "Japan (Kamakura)",
+  "Japonia (Tokugawa)": "Japan (Tokugawa)",
+  "Japonia (Yamato)": "Japan (Yamato)",
+  "Japonia (ocupație SUA)": "Japan (US occupation)",
+  "Japonia (state combatante)": "Japan (Warring States)",
+  "Karahanizi": "Karakhanids",
+  "Karluci": "Karluks",
+  "Khitani": "Khitans",
+  "Kimeki-kipceaci": "Kimek-Kipchaks",
+  "Kuș": "Kush",
+  "Libia britanică": "British Libya",
+  "Libia italiană": "Italian Libya",
+  "Louisiana spaniolă": "Spanish Louisiana",
+  "Macedonia și Liga Elenă": "Macedon and the Hellenic League",
+  "Madagascar francez": "French Madagascar",
+  "Maghiari": "Magyars",
+  "Malaezi": "Malays",
+  "Malgași": "Malagasy",
+  "Manciuria": "Manchuria",
+  "Marele Cnezat al Moscovei": "Grand Duchy of Moscow",
+  "Marele Ducat al Finlandei": "Grand Duchy of Finland",
+  "Marele Hanat (Yuan)": "Great Khanate (Yuan)",
+  "Marele Zimbabwe": "Great Zimbabwe",
+  "Marocul Spaniol": "Spanish Morocco",
+  "Marocul francez": "French Morocco",
+  "Mauri": "Moors",
+  "Mayași": "Maya",
+  "Mesopotamia (mandat britanic)": "Mesopotamia (British mandate)",
+  "Minoici": "Minoans",
+  "Mongoli": "Mongols",
+  "Mozambicul portughez": "Portuguese Mozambique",
+  "Camerunul francez": "French Cameroon",
+  "Camerunul german": "German Cameroon",
+  "Nomazi saharieni": "Saharan nomads",
+  "Nordici": "Norse",
+  "Noua Galie de Sud": "New South Wales",
+  "Noua Granadă": "New Granada",
+  "Noua Spanie": "New Spain",
+  "Orașe-state grecești": "Greek city-states",
+  "Orașe-state maya": "Maya city-states",
+  "Orașe-state mezoamericane": "Mesoamerican city-states",
+  "Orașe-state swahili": "Swahili city-states",
+  "Ostrogoți": "Ostrogoths",
+  "Paleocoreeni": "Early Koreans",
+  "Paleosiberieni": "Paleo-Siberians",
+  "Palestina (mandat britanic)": "Palestine (British mandate)",
+  "Papuași": "Papuans",
+  "Pecenegi": "Pechenegs",
+  "Permieni": "Permians",
+  "Polinezieni": "Polynesians",
+  "Polonia-Lituania": "Poland-Lithuania",
+  "Popoare amazoniene": "Amazonian peoples",
+  "Popoare andine": "Andean peoples",
+  "Popoare arctice": "Arctic peoples",
+  "Popoare austroasiatice": "Austroasiatic peoples",
+  "Popoare bantu": "Bantu peoples",
+  "Popoare caraibiene": "Caribbean peoples",
+  "Popoare de pe coasta Pacificului": "Pacific Coast peoples",
+  "Popoare din Pampas": "Pampas peoples",
+  "Popoare din Podișul Columbia": "Columbia Plateau peoples",
+  "Popoare din deșertul nord-american": "North American desert peoples",
+  "Popoare din estul Americii de Nord": "Eastern North American peoples",
+  "Popoare din podișul etiopian": "Ethiopian highland peoples",
+  "Popoare fino-ugrice": "Finno-Ugric peoples",
+  "Popoare mezoamericane": "Mesoamerican peoples",
+  "Popoare patagoneze": "Patagonian peoples",
+  "Popoare siberiene": "Siberian peoples",
+  "Popoare subarctice": "Subarctic peoples",
+  "Populații proto-thai": "Proto-Thai peoples",
+  "Populații thai": "Thai peoples",
+  "Posesiuni engleze": "English possessions",
+  "Protectorat britanic": "British protectorate",
+  "Protosciți": "Proto-Scythians",
+  "Protoslavi": "Proto-Slavs",
+  "Prototibetani": "Proto-Tibetans",
+  "Provinciile Unite (Olanda)": "Dutch Republic",
+  "Provinciile Unite Río de la Plata": "United Provinces of the Río de la Plata",
+  "Prusaci (balți)": "Old Prussians",
+  "Prusia": "Prussia",
+  "Păstori arabi": "Arabian herders",
+  "Păstori iranieni": "Iranian herders",
+  "Păstori proto-altaici": "Proto-Altaic herders",
+  "Păstori saharieni": "Saharan herders",
+  "R.D. Congo": "DR Congo",
+  "Rajpuți": "Rajputs",
+  "Regate arameene": "Aramean kingdoms",
+  "Regate aymara": "Aymara kingdoms",
+  "Regate birmane": "Burmese kingdoms",
+  "Regate celtice": "Celtic kingdoms",
+  "Regate hinduse": "Hindu kingdoms",
+  "Regate hinduse și budiste": "Hindu and Buddhist kingdoms",
+  "Regate hurrite": "Hurrian kingdoms",
+  "Regate rajpute": "Rajput kingdoms",
+  "Regate thai": "Thai kingdoms",
+  "Regate și republici indiene": "Indian kingdoms and republics",
+  "Regatul Bosforan": "Bosporan Kingdom",
+  "Regatul Francilor": "Frankish Kingdom",
+  "Regatul Franței": "Kingdom of France",
+  "Regatul Himyar": "Himyarite Kingdom",
+  "Regatul Nabateean": "Nabataean Kingdom",
+  "Regatul Saka": "Saka Kingdom",
+  "Regatul Suren": "Suren Kingdom",
+  "Regatul Vizigot": "Visigothic Kingdom",
+  "Regatul Zhangzhung": "Zhangzhung Kingdom",
+  "Regatul celor Două Sicilii": "Kingdom of the Two Sicilies",
+  "Regatul lui Antigonos": "Kingdom of Antigonus",
+  "Regatul lui David și Solomon": "Kingdom of David and Solomon",
+  "Republica Romană": "Roman Republic",
+  "Rezistența Ming": "Ming loyalists",
+  "Rhodesia de Nord": "Northern Rhodesia",
+  "Rhodesia de Sud": "Southern Rhodesia",
+  "Roma": "Rome",
+  "Roma (Constanțiu)": "Rome (Constantius)",
+  "Roma (Dioclețian)": "Rome (Diocletian)",
+  "Roma (Galeriu)": "Rome (Galerius)",
+  "Roma (Maximian)": "Rome (Maximian)",
+  "Rusia Kieveană": "Kievan Rus'",
+  "Rusia Sovietică": "Soviet Russia",
+  "Saffarizi": "Saffarids",
+  "Sahara Spaniolă": "Spanish Sahara",
+  "Samoiezi": "Samoyeds",
+  "Sarmați": "Sarmatians",
+  "Saxoni": "Saxons",
+  "Sciți": "Scythians",
+  "Scoția": "Scotland",
+  "Selgiucizi": "Seljuks",
+  "Semiți": "Semitic peoples",
+  "Sfântul Imperiu Roman": "Holy Roman Empire",
+  "Sikhi": "Sikhs",
+  "Siria (mandat francez)": "Syria (French mandate)",
+  "Slavi": "Slavs",
+  "Somalia Britanică": "British Somaliland",
+  "Somalia Italiană": "Italian Somaliland",
+  "Spania (Habsburgi)": "Spain (Habsburg)",
+  "State andine": "Andean states",
+  "State islamice": "Islamic states",
+  "State islamice și hinduse": "Islamic and Hindu states",
+  "State maya": "Maya states",
+  "State mici": "Minor states",
+  "Statele Unite": "United States",
+  "Statele Zhou": "Zhou states",
+  "Statul Papal": "Papal States",
+  "Sudanul Anglo-Egiptean": "Anglo-Egyptian Sudan",
+  "Suedezi": "Swedes",
+  "Suedezi și goți": "Swedes and Goths",
+  "Suedia-Norvegia": "Sweden-Norway",
+  "Sultanate malaeze": "Malay sultanates",
+  "Sultanatul Delhi": "Delhi Sultanate",
+  "Sultanatul Mameluc": "Mamluk Sultanate",
+  "Teritoriul de Nord": "Northern Territory",
+  "Thule (proto-inuiți)": "Thule (proto-Inuit)",
+  "Tibetani": "Tibetans",
+  "Tibeto-birmani": "Tibeto-Burmans",
+  "Tracia": "Thrace",
+  "Trebizonda": "Trebizond",
+  "Triburi anatoliene": "Anatolian tribes",
+  "Triburi baltice": "Baltic tribes",
+  "Triburi germanice": "Germanic tribes",
+  "Triburi turcice": "Turkic tribes",
+  "Tuaregi": "Tuareg",
+  "Tunguși": "Tungusic peoples",
+  "Turci oguzi": "Oghuz Turks",
+  "URSS": "Soviet Union",
+  "Uiguri": "Uyghurs",
+  "Uniunea Polono-Lituaniană": "Polish-Lithuanian Commonwealth",
+  "Uniunea Sud-Africană": "Union of South Africa",
+  "Uniunea de la Kalmar": "Kalmar Union",
+  "Vandali": "Vandals",
+  "Veneția": "Venice",
+  "Viceregatul Peru": "Viceroyalty of Peru",
+  "Viceregatul Río de la Plata": "Viceroyalty of the Río de la Plata",
+  "Vizigoți": "Visigoths",
+  "Volta Superioară": "Upper Volta",
+  "Vânători de bizoni": "Plains bison hunters",
+  "Vânători-culegători": "Hunter-gatherers",
+  "Vânători-culegători din savană": "Savanna hunter-gatherers",
+  "Wei de Nord": "Northern Wei",
+  "Xia de Vest": "Western Xia",
+  "Zair": "Zaire",
+  "Zhou": "Zhou dynasty",
+  "Țaratul Moscovei": "Tsardom of Moscow",
+  "Fezzan francez": "French Fezzan",
+  "Aragón": "Aragon",
+  "Suomi": "Finland (Suomi)",
+  "Zayyanid Caliphate": "Zayyanids",
+  "Britany": "Brittany",
+  "Nan Chao": "Nanzhao",
+  "Chtimacha": "Chitimacha",
+  "Axum": "Aksum"
+ },
+ "momente": {
+  "100": {
+   "text": "Trajan is emperor in Rome. Within a few years he will conquer Dacia.",
+   "lume": [
+    "Decebalus rules Dacia. His first war with Trajan begins in 101.",
+    "Papermaking is improved in China.",
+    "Aksum rises on Red Sea trade.",
+    "The great pyramids are being built at Teotihuacan."
+   ]
+  },
+  "200": {
+   "text": "Rome, the Parthians, the Kushans and the Han form a chain of empires from the Atlantic to the Pacific.",
+   "lume": [
+    "Dacia is a Roman province, settled by people from across the empire.",
+    "The Han dynasty is falling apart; China will split into Three Kingdoms.",
+    "Septimius Severus, born in Leptis Magna in what is now Libya, is Roman emperor.",
+    "The Moche culture develops on the coast of Peru."
+   ]
+  },
+  "300": {
+   "text": "The Roman Empire is shared by four rulers: Diocletian's tetrarchy.",
+   "lume": [
+    "Goths live in former Roman Dacia, abandoned by the empire around 275.",
+    "The Sasanians, the new masters of Persia, are Rome's great rivals.",
+    "Aksum mints its own coins.",
+    "The Maya cities enter the Classic period."
+   ]
+  },
+  "400": {
+   "text": "The Roman Empire is split in two. The Huns push Germanic peoples westwards.",
+   "lume": [
+    "The Visigoths will sack Rome in 410.",
+    "India is flourishing under the Gupta Empire.",
+    "Augustine writes his Confessions in Roman Africa.",
+    "Teotihuacan influences the politics of the Maya city of Tikal."
+   ]
+  },
+  "500": {
+   "text": "The Western Roman Empire fell in 476. Germanic kingdoms take its place.",
+   "lume": [
+    "Clovis unites the Franks and converts to Christianity.",
+    "The Indian mathematician Aryabhata writes his main work in 499.",
+    "The Vandals have a kingdom with its capital at Carthage.",
+    "Teotihuacan probably has more than 100,000 inhabitants."
+   ]
+  },
+  "600": {
+   "text": "Avars and Slavs reach the Danube. The Sui dynasty has reunited China.",
+   "lume": [
+    "Pope Gregory the Great sends missionaries to England.",
+    "Muhammad lives in Mecca; his preaching begins around 610.",
+    "The Nubian kingdoms on the Nile have become Christian.",
+    "Tiwanaku extends its influence around Lake Titicaca."
+   ]
+  },
+  "700": {
+   "text": "The Umayyad Caliphate has expanded at lightning speed, from North Africa to Central Asia.",
+   "lume": [
+    "In 711 a Muslim army will cross from Africa into Spain.",
+    "Wu Zetian is the only woman to have ruled China as emperor in her own right.",
+    "The Arabs captured Carthage in 698.",
+    "The Maya cities are close to their peak."
+   ]
+  },
+  "800": {
+   "text": "Charlemagne is crowned emperor. The Abbasids rule from Baghdad.",
+   "lume": [
+    "The Vikings have begun raiding western Europe.",
+    "The temple of Borobudur is being built on Java.",
+    "The Ghana Empire grows rich from trade in gold and salt.",
+    "Many southern Maya cities begin to decline."
+   ]
+  },
+  "900": {
+   "text": "The Magyars have just settled in the Pannonian Plain. The Carolingian Empire has broken up.",
+   "lume": [
+    "Bulgaria reaches its height under Simeon I.",
+    "The Tang dynasty collapses in 907.",
+    "Swahili towns trade across the Indian Ocean.",
+    "Chichén Itzá becomes powerful in Yucatán."
+   ]
+  },
+  "1000": {
+   "text": "Kievan Rus' is Christian, Vikings reach North America, and China is ruled by the Song dynasty.",
+   "lume": [
+    "Stephen I is crowned king of Hungary.",
+    "The scholars Avicenna and al-Biruni work in Central Asia.",
+    "Cairo, founded in 969, is the Fatimid capital.",
+    "Leif Erikson reaches North America, most likely Newfoundland."
+   ]
+  },
+  "1100": {
+   "text": "The First Crusade has captured Jerusalem. The Cumans dominate the steppe north of the Black Sea.",
+   "lume": [
+    "One of the first universities operates in Bologna.",
+    "Song China uses the compass and movable type.",
+    "From Marrakesh, the Almoravids rule Morocco and southern Spain.",
+    "Cahokia, near today's St. Louis, is a great city of North America."
+   ]
+  },
+  "1200": {
+   "text": "Temüjin is uniting the Mongol tribes; in 1206 he will become Genghis Khan.",
+   "lume": [
+    "Crusaders will sack Christian Constantinople in 1204.",
+    "Jayavarman VII is building at Angkor.",
+    "In Ethiopia the churches of Lalibela are carved from rock.",
+    "The Inca settle in the Cusco area."
+   ]
+  },
+  "1279": {
+   "text": "Kublai Khan completes the conquest of Song China. The Mongols rule much of Eurasia.",
+   "lume": [
+    "Christians have conquered almost all of Spain; Moorish Granada remains.",
+    "Marco Polo is at the court of Kublai Khan.",
+    "The Mamluks of Egypt stopped the Mongols at Ain Jalut in 1260.",
+    "Droughts contribute to the abandonment of the settlements at Mesa Verde."
+   ]
+  },
+  "1300": {
+   "text": "The Mongol Empire has split into four khanates. The Ottomans appear in Anatolia.",
+   "lume": [
+    "Wallachia takes shape; its victory at Posada comes in 1330.",
+    "Osman I lays the foundations of the Ottoman state.",
+    "The Mali Empire grows; Mansa Musa will rule from 1312.",
+    "Polynesians reach New Zealand, and the Aztecs will found Tenochtitlan in 1325."
+   ]
+  },
+  "1400": {
+   "text": "Timur (Tamerlane) conquers Central Asia and Persia. The Ming dynasty has ruled China since 1368.",
+   "lume": [
+    "Europe recovers from the Black Death. Mircea the Elder rules Wallachia.",
+    "From 1405, Admiral Zheng He will lead Chinese fleets as far as Africa.",
+    "Timbuktu is a centre of trade and learning.",
+    "The Aztecs and Inca do not have empires yet; their expansion comes this century."
+   ]
+  },
+  "1500": {
+   "text": "Columbus reached the Caribbean a few years ago. The Aztecs and Inca are close to their height.",
+   "lume": [
+    "Stephen the Great rules Moldavia.",
+    "Vasco da Gama reached India by sea in 1498.",
+    "Askia Muhammad rules the Songhai Empire.",
+    "Tenochtitlan is one of the largest cities in the world."
+   ]
+  },
+  "1530": {
+   "text": "The Spanish have conquered the Aztec Empire and are heading for the Inca. The Ottomans have reached the gates of Vienna.",
+   "lume": [
+    "The Reformation begun by Luther divides Western Christianity.",
+    "Babur founded the Mughal Empire in 1526.",
+    "The Portuguese ship more and more enslaved Africans across the Atlantic.",
+    "Smallpox and other diseases brought from Europe kill much of the Indigenous population."
+   ]
+  },
+  "1600": {
+   "text": "Spain and Portugal have worldwide empires. Michael the Brave briefly unites Wallachia, Transylvania and Moldavia.",
+   "lume": [
+    "Giordano Bruno is burned at the stake in Rome.",
+    "The Battle of Sekigahara opens the way for the Tokugawa shogunate.",
+    "Morocco's army defeated the Songhai Empire in 1591.",
+    "The Indigenous population has collapsed since the conquest, mostly because of disease."
+   ]
+  },
+  "1650": {
+   "text": "The Qing dynasty has captured Beijing. The Russians have reached the Pacific.",
+   "lume": [
+    "The Peace of Westphalia ended the Thirty Years' War in 1648.",
+    "The Taj Mahal is almost finished.",
+    "The Dutch will found Cape Town in 1652.",
+    "The French and English have permanent colonies in North America."
+   ]
+  },
+  "1700": {
+   "text": "The Mughal Empire is close to its greatest extent. The Great Northern War begins.",
+   "lume": [
+    "Constantin Brâncoveanu rules Wallachia.",
+    "The Mughal emperor Aurangzeb wages long wars in southern India.",
+    "Osei Tutu unites the Asante states.",
+    "A gold rush begins in Brazil."
+   ]
+  },
+  "1715": {
+   "text": "The War of the Spanish Succession is over. Peter the Great's Russia becomes a European power.",
+   "lume": [
+    "Louis XIV dies after a reign of 72 years.",
+    "China is ruled by the Kangxi Emperor.",
+    "The trade in enslaved people grows on the west coast.",
+    "Sugar plantations in the Caribbean depend on slave labour."
+   ]
+  },
+  "1783": {
+   "text": "Great Britain recognises the independence of the United States. Russia annexes Crimea.",
+   "lume": [
+    "The Montgolfier brothers launch the hot-air balloon.",
+    "Bangkok became the capital of Siam in 1782.",
+    "The transatlantic slave trade is close to its peak.",
+    "The Spanish have crushed the great uprising led by Túpac Amaru II."
+   ]
+  },
+  "1800": {
+   "text": "Napoleon leads France. The Qing dynasty is close to its greatest extent.",
+   "lume": [
+    "Alessandro Volta invents the electric battery.",
+    "The British have defeated Tipu Sultan in southern India.",
+    "The French army occupies Egypt.",
+    "Formerly enslaved people fight for freedom in Haiti, independent from 1804."
+   ]
+  },
+  "1815": {
+   "text": "Napoleon loses at Waterloo, and the Congress of Vienna redraws Europe.",
+   "lume": [
+    "Russia annexed Bessarabia in 1812.",
+    "Mount Tambora, in Indonesia, has the most powerful eruption in recorded history.",
+    "Shaka will rule the Zulu kingdom from 1816.",
+    "Spanish America fights for independence, with leaders such as Simón Bolívar."
+   ]
+  },
+  "1880": {
+   "text": "Romania has been independent since 1877. The European carve-up of Africa is about to accelerate.",
+   "lume": [
+    "Romania becomes a kingdom in 1881.",
+    "Japan industrialises rapidly in the Meiji era.",
+    "The Berlin Conference of 1884–1885 will set the rules for colonisation.",
+    "Chile fights Peru and Bolivia in the War of the Pacific."
+   ]
+  },
+  "1900": {
+   "text": "Almost all of Africa is colonised. The British Empire is the largest in the world.",
+   "lume": [
+    "Paris hosts the World's Fair and the Olympic Games.",
+    "The Boxer Rebellion against foreign powers takes place in China.",
+    "The British and the Boers are at war in South Africa.",
+    "The Australian colonies will join in a federation in 1901."
+   ]
+  },
+  "1914": {
+   "text": "The First World War begins. Four empires will disappear by its end or soon after.",
+   "lume": [
+    "The assassination in Sarajevo sets off the crisis that leads to war.",
+    "The Qing dynasty fell in 1912, and China is a republic.",
+    "Only Ethiopia and Liberia are generally considered independent.",
+    "The Panama Canal opens."
+   ]
+  },
+  "1920": {
+   "text": "Austria-Hungary is gone, Greater Romania is recognised, and Russia is in civil war.",
+   "lume": [
+    "The Treaty of Trianon sets Hungary's new borders.",
+    "Gandhi leads the non-cooperation movement in India.",
+    "The former German colonies are administered by the victors.",
+    "Women in the United States win the constitutional right to vote."
+   ]
+  },
+  "1930": {
+   "text": "The economic crisis hits the world. Much of Africa and South Asia is still under colonial rule.",
+   "lume": [
+    "The Nazi Party becomes the second largest in the German parliament.",
+    "Gandhi leads the Salt March.",
+    "Haile Selassie is crowned emperor of Ethiopia.",
+    "Uruguay hosts and wins the first football World Cup."
+   ]
+  },
+  "1938": {
+   "text": "Germany annexes Austria and the Sudetenland. Japan has invaded China.",
+   "lume": [
+    "Carol II sets up a royal dictatorship in Romania.",
+    "The Japanese army committed the Nanjing Massacre in the winter of 1937–1938.",
+    "Italy has occupied Ethiopia since 1936.",
+    "Mexico nationalises its oil."
+   ]
+  },
+  "1945": {
+   "text": "The Second World War ends. Germany and Japan are occupied.",
+   "lume": [
+    "The Nazi camps are liberated; the Holocaust killed six million Jews.",
+    "The United States drops atomic bombs on Hiroshima and Nagasaki.",
+    "Independence movements gain strength.",
+    "The UN Charter is signed in San Francisco."
+   ]
+  },
+  "1960": {
+   "text": "The Year of Africa: 17 African countries become independent.",
+   "lume": [
+    "Germany is divided; the Berlin Wall will go up in 1961.",
+    "China is living through the great famine of 1959–1961.",
+    "Nigeria, Senegal and Congo become independent.",
+    "Fidel Castro's Cuba moves closer to the Soviet Union."
+   ]
+  },
+  "1994": {
+   "text": "The Soviet Union and Yugoslavia have broken up. Apartheid ends in South Africa.",
+   "lume": [
+    "The European Union has officially existed since November 1993.",
+    "Israel and Jordan sign a peace treaty.",
+    "The Rwandan genocide kills hundreds of thousands of people, mostly Tutsi.",
+    "The NAFTA trade agreement comes into force."
+   ]
+  },
+  "2010": {
+   "text": "A world close to today's. South Sudan will become independent in 2011.",
+   "lume": [
+    "Greece receives its first bailout in the debt crisis.",
+    "China overtakes Japan to become the world's second-largest economy.",
+    "South Africa hosts the football World Cup.",
+    "A devastating earthquake strikes Haiti."
+   ]
+  },
+  "-5000": {
+   "text": "Farming has already spread through the Near East, China and parts of Europe. There are no states yet.",
+   "lume": [
+    "Farming communities in the Balkans are among the first in the world to smelt copper.",
+    "Yangshao villages on the Yellow River grow millet.",
+    "The Sahara is much greener than today, and herders raise cattle there.",
+    "Maize, domesticated in Mexico, gradually spreads through the Americas."
+   ]
+  },
+  "-4000": {
+   "text": "In Mesopotamia the first large settlements grow, from which the Sumerian cities will emerge.",
+   "lume": [
+    "The Cucuteni-Trypillia culture makes painted pottery east of the Carpathians.",
+    "Uruk, in Mesopotamia, starts to become a city.",
+    "The predynastic Naqada culture develops along the Nile.",
+    "People in the Andes raise llamas and alpacas."
+   ]
+  },
+  "-3000": {
+   "text": "Writing and the first states appear in Sumer and Egypt. Norte Chico develops on the coast of Peru.",
+   "lume": [
+    "The first phase of building begins at Stonehenge.",
+    "Sumerians keep accounts on clay tablets, and the signs turn into writing.",
+    "Upper and Lower Egypt are united under one king.",
+    "Centres with monumental buildings appear on the coast of Peru."
+   ]
+  },
+  "-2000": {
+   "text": "The cities of the Indus valley are nearing their end. The Minoans flourish on Crete, and Egypt's Middle Kingdom begins.",
+   "lume": [
+    "The first Minoan palaces rise on Crete.",
+    "The city of Ur loses its empire to the Elamites.",
+    "The kingdom of Kerma grows south of Egypt.",
+    "Settled farming villages multiply in Mesoamerica."
+   ]
+  },
+  "-1500": {
+   "text": "New Kingdom Egypt and the Hittites rise as great powers. The Shang dynasty rules in China.",
+   "lume": [
+    "The Mycenaeans dominate mainland Greece.",
+    "Vedic culture takes shape in northern India.",
+    "Egypt expands into Nubia and Syria.",
+    "The Lapita culture, ancestral to the Polynesians, spreads through Melanesia."
+   ]
+  },
+  "-1000": {
+   "text": "After the collapse of the Bronze Age world, the Phoenicians and Arameans come to the fore. The Zhou era begins in China.",
+   "lume": [
+    "Iron begins to replace bronze in Greece.",
+    "The Zhou have overthrown the Shang dynasty and rule northern China.",
+    "The power of the pharaohs weakens and Egypt is divided.",
+    "The Olmecs carve colossal stone heads."
+   ]
+  },
+  "-700": {
+   "text": "Assyria dominates the Near East, while the Greeks found colonies in southern Italy and Sicily.",
+   "lume": [
+    "The poems attributed to Homer take shape.",
+    "The Assyrian king Sennacherib makes Nineveh his capital.",
+    "Pharaohs from Kush rule Egypt.",
+    "The centre at Chavín grows in importance in the Andes."
+   ]
+  },
+  "-500": {
+   "text": "The Persian Empire stretches from Egypt and Thrace to the Indus. Rome has just become a republic.",
+   "lume": [
+    "The reforms of Cleisthenes lay the foundations of Athenian democracy.",
+    "Confucius lives in China, and the Buddha probably in roughly the same era.",
+    "Carthage dominates trade in the western Mediterranean.",
+    "The Zapotecs found Monte Albán in Mexico."
+   ]
+  },
+  "-400": {
+   "text": "Athens has lost its war with Sparta. China is in the Warring States period.",
+   "lume": [
+    "Socrates is sentenced to death in 399 BC.",
+    "Artaxerxes II keeps the Persian throne after his brother's revolt.",
+    "The Nok culture, in what is now Nigeria, makes terracotta sculptures.",
+    "The Maya build monumental centres such as Nakbé."
+   ]
+  },
+  "-323": {
+   "text": "Alexander the Great dies. His empire reaches from Macedonia to the Indus.",
+   "lume": [
+    "Rome fights the Samnites for control of central Italy.",
+    "Chandragupta Maurya is about to found an empire in India.",
+    "The general Ptolemy takes over Egypt.",
+    "The Paracas culture in Peru weaves fine textiles."
+   ]
+  },
+  "-300": {
+   "text": "Alexander's generals have divided his empire. The Maurya Empire grows in India.",
+   "lume": [
+    "Zeno of Citium begins teaching Stoicism in Athens.",
+    "Seleucus I founds the city of Antioch.",
+    "Euclid works in Alexandria, Egypt.",
+    "The Maya city of El Mirador grows in what is now Guatemala."
+   ]
+  },
+  "-200": {
+   "text": "Rome has just defeated Carthage for the second time. The Han dynasty has reunited China.",
+   "lume": [
+    "Rome begins a new war with Macedon.",
+    "The terracotta army of China's first emperor was buried only recently.",
+    "Masinissa unites Numidia with Rome's support.",
+    "Burial mounds rise in eastern North America."
+   ]
+  },
+  "-100": {
+   "text": "Rome controls much of the Mediterranean. The Silk Road links Han China with Central Asia.",
+   "lume": [
+    "Julius Caesar is born.",
+    "Sima Qian writes his great history of China.",
+    "The kingdom of Meroë is an important centre of ironworking.",
+    "Teotihuacan begins to grow."
+   ]
+  },
+  "-1": {
+   "text": "Augustus rules the Roman Empire. The Parthians hold Persia and the Han dynasty holds China.",
+   "lume": [
+    "The Dacians have been divided since the death of Burebista.",
+    "In Judea, King Herod died a few years ago.",
+    "Egypt has been a Roman province since 30 BC.",
+    "In the Nazca desert, people draw giant figures on the ground."
+   ]
+  }
+ },
+ "fise": {
+  "Imperiul Roman": "It began as a city-state in Italy and came to surround the whole Mediterranean. Its roads, law and Latin language, the source of French, Spanish, Italian and Romanian, still shape Europe.",
+  "Republica Romană": "Rome governed by elected magistrates and a Senate instead of kings. Its Mediterranean conquests brought wealth, but also the civil wars that led to the empire.",
+  "Imperiul Roman de Apus": "The western half of the empire. The last emperor in Ravenna was deposed in 476.",
+  "Imperiul Roman de Răsărit": "The eastern half, with its capital at Constantinople. It outlived the western half by almost a thousand years.",
+  "Imperiul Bizantin": "The modern name for the medieval Eastern Roman Empire, Greek-speaking and Orthodox. It fell in 1453, when the Ottomans took Constantinople.",
+  "Imperiul Mongol": "Founded by Genghis Khan in 1206, it became the largest contiguous land empire in history. It then split into khanates ruled by his descendants.",
+  "Imperiul Persan (Ahemenid)": "Founded by Cyrus the Great in the 6th century BC. It was divided into provinces called satrapies and was conquered by Alexander the Great.",
+  "Imperiul lui Alexandru": "In about ten years, the king of Macedon advanced from Greece to the Indus. After his death in 323 BC, his generals divided his lands.",
+  "Imperiul Seleucid": "The largest of the states that succeeded Alexander. It spread Greek culture across the Near East.",
+  "Egiptul Ptolemeic": "A Macedonian dynasty that ruled Egypt from Alexandria. Cleopatra VII was its last ruler.",
+  "Imperiul Part": "An Iranian state famous for its mounted archers. It was Rome's rival in the east for almost three centuries.",
+  "Imperiul Sasanid": "The last great Persian empire before Islam, with Zoroastrianism as its state religion. The Arabs conquered it in the 7th century.",
+  "Imperiul Han": "A dynasty contemporary with Rome that expanded China and opened the Silk Road. Ethnic Chinese still call themselves Han.",
+  "Imperiul Tang": "A golden age of Chinese poetry and trade. Its capital, Chang'an, was one of the largest cities in the world.",
+  "Imperiul Song": "An era of innovation: paper money, the compass, gunpowder. The Mongols conquered the last Song lands in 1279.",
+  "Imperiul Ming": "It followed Mongol rule. It built the Forbidden City and most of the Great Wall that can be seen today.",
+  "Imperiul Qing": "China's last imperial dynasty, of Manchu origin. It ruled from 1644 to 1912.",
+  "Imperiul Otoman": "It began in Anatolia around 1300 and came to span three continents. Wallachia and Moldavia paid it tribute for centuries. It ended in 1922.",
+  "Califatul Abbasid": "It moved the capital of the Islamic world to Baghdad, where mathematics, medicine and astronomy were translated and developed.",
+  "Califatul Omeiad": "The first hereditary dynasty of Islam, with its capital at Damascus. At its height it stretched from Spain to the Indus.",
+  "Califatul Fatimid": "A Shia dynasty that founded Cairo and controlled Egypt and part of North Africa.",
+  "Imperiul Selgiucid": "A state of the Oghuz Turks. Its victory at Manzikert in 1071 opened Anatolia to the Turks.",
+  "Imperiul Timurid": "Created by Timur (Tamerlane) in extremely bloody campaigns. Samarkand became a great centre of art and astronomy.",
+  "Imperiul Safavid": "It made Shia Islam the state religion of Iran. Its capital, Isfahan, is famous for its architecture.",
+  "Imperiul Mogul": "A Muslim dynasty founded by Babur that ruled much of India. It left behind the Taj Mahal.",
+  "Imperiul Maurya": "It united most of the Indian subcontinent for the first time. Emperor Ashoka supported Buddhism.",
+  "Imperiul Gupta": "A flourishing period for Indian science and literature. The decimal system with zero developed in this era.",
+  "Imperiul Kușan": "A bridge between Rome, Persia, India and China on the Silk Road. It helped spread Buddhism into Central Asia.",
+  "Sultanatul Delhi": "A series of Muslim dynasties that ruled northern India from 1206 until the Mughals arrived in 1526.",
+  "Civilizația Indusului": "Planned cities such as Harappa and Mohenjo-daro, with straight streets and drains. Their script has not been deciphered.",
+  "Imperiul Incaș": "The largest empire of pre-Columbian America, linked by a vast road network. It kept records on knotted cords called quipu.",
+  "Imperiul Aztec": "An alliance led by Tenochtitlan, a city built on a lake where Mexico City now stands. The Spanish and their Indigenous allies conquered it in 1521.",
+  "Imperiul Rus": "It grew from Moscow to the Pacific. The last tsar, Nicholas II, abdicated in 1917.",
+  "Țaratul Moscovei": "The Russian state between Ivan the Terrible and Peter the Great. The conquest of Siberia began in this period.",
+  "URSS": "A communist state formed in 1922 and one of the two Cold War superpowers. It broke up into 15 states in 1991.",
+  "Rusia Kieveană": "A state of the East Slavs with an elite of Scandinavian origin, Christianised in 988. Ukraine, Belarus and Russia all claim its legacy.",
+  "Regatul Unit": "Britain led the largest empire in history, about a quarter of the world's land around 1920. Many colonies appear separately on the map, so the area shown here is smaller.",
+  "Spania (Habsburgi)": "The Spanish branch of the Habsburgs ruled lands in Europe, the Americas and the Philippines. American silver paid for its wars.",
+  "Portugalia": "It opened the sea route to India and built one of the first and longest-lasting colonial empires.",
+  "Franța": "A kingdom that grew out of West Francia. The Revolution of 1789 and Napoleon changed European politics; its colonial empire covered much of West Africa.",
+  "Imperiul Carolingian": "Charlemagne united much of western Europe. The division among his grandsons prepared the way for France and Germany.",
+  "Sfântul Imperiu Roman": "A union of hundreds of mostly German states under an elected emperor. It lasted until 1806.",
+  "Austro-Ungaria": "A dual monarchy formed in 1867, home to many peoples. Transylvania belonged to it until 1918.",
+  "Polonia-Lituania": "A kingdom and a grand duchy joined by one dynasty, later by a common state. It was one of the largest countries in Europe.",
+  "România": "Formed in 1859 when Moldavia and Wallachia united, and independent since 1877. Bessarabia, Bukovina and Transylvania joined it in 1918.",
+  "Dacia": "The land of the Dacians, around the Carpathians. It had powerful kings such as Burebista and Decebalus; Trajan conquered it in 106.",
+  "Sciți": "Iranian-speaking nomadic riders of the steppe north of the Black Sea, famous for their gold ornaments.",
+  "Celți": "Peoples related by language and culture, spread from Ireland to Anatolia. Irish and Welsh are Celtic languages still spoken today.",
+  "Vizigoți": "A Germanic people who sacked Rome in 410 and then founded a kingdom in Gaul and Spain.",
+  "Imperiul Hun": "A confederation of steppe riders. It peaked under Attila and quickly fell apart after his death in 453.",
+  "Slavi": "From the 6th century they spread through central, eastern and south-eastern Europe. Hundreds of millions of people speak Slavic languages today.",
+  "Cumani": "A nomadic Turkic people of the steppe north of the Black Sea. They also played a part in the early history of Wallachia.",
+  "Hoarda de Aur": "The western part of the Mongol Empire. It controlled the steppe north of the Black Sea and took tribute from the Rus' principalities.",
+  "Imperiul Ghana": "The first great known state of West Africa, rich from the gold trade. It lay in today's Mauritania and Mali, not in Ghana.",
+  "Mali": "A West African empire famous for Mansa Musa and the city of Timbuktu. Today's Republic of Mali took its name.",
+  "Songhai": "Successor to the Mali Empire on the Niger River and one of Africa's largest states. Morocco defeated it in 1591.",
+  "Axum": "A kingdom in today's Ethiopia and Eritrea, rich from Red Sea trade. It adopted Christianity in the 4th century.",
+  "Etiopia": "One of Africa's oldest states. It defeated Italy at Adwa in 1896 and stayed independent, except for the occupation of 1936–1941.",
+  "Marele Zimbabwe": "A city with great mortarless stone walls, built by ancestors of the Shona people. It gave the country of Zimbabwe its name.",
+  "Egipt": "A state unified around 3100 BC in the Nile valley. It built the pyramids and wrote in hieroglyphs for more than three millennia.",
+  "Cartagina": "A Phoenician colony in today's Tunisia that became a great sea power. Rome destroyed it in 146 BC.",
+  "Popoare bantu": "Speakers of related languages who set out from the area of Cameroon and Nigeria. They gradually spread through central, eastern and southern Africa. The source shows them too early in some areas.",
+  "Khoisan": "A collective name for the San and Khoikhoi peoples of southern Africa, known for their click languages. They include some of the oldest human genetic lineages.",
+  "Tuaregi": "A Berber people of the Sahara who led caravans between the Mediterranean and West Africa.",
+  "Berberi": "Indigenous peoples of North Africa, also called Amazigh. Their languages are still spoken, mainly in Morocco and Algeria.",
+  "Aborigeni australieni": "Their ancestors reached Australia at least 50,000 years ago. They are hundreds of different peoples and languages, not one.",
+  "Popoare amazoniene": "Many different peoples who hunted, fished and farmed. Parts of the Amazon rainforest still bear the traces of their agriculture.",
+  "Vânători de bizoni": "The peoples of the Great Plains of North America. They hunted on foot until Europeans brought the horse.",
+  "Thule (proto-inuiți)": "The ancestors of today's Inuit. They spread from Alaska to Greenland around the year 1000.",
+  "State maya": "City-states with writing, astronomy and a very precise calendar. Millions of people still speak Mayan languages.",
+  "Imperiul Khmer": "It built Angkor Wat, one of the largest religious monuments in the world, in today's Cambodia.",
+  "Srivijaya": "A Buddhist sea power based on Sumatra that controlled trade through the Strait of Malacca.",
+  "Imperiul Tibetan": "In the 7th to 9th centuries it was a great Asian power and a rival of Tang China.",
+  "Xiongnu": "A confederation of nomads from Mongolia. Chinese dynasties built walls and sent gifts to keep them at bay.",
+  "Göktürci": "The first state to use the name \"Turk\". It controlled the steppe between Manchuria and the Caspian Sea.",
+  "Uiguri": "A Turkic people who ruled a khaganate in Mongolia. The people who bear their name today live mainly in Xinjiang.",
+  "Hazari": "A Turkic state between the Black Sea and the Caspian. Part of its elite converted to Judaism.",
+  "Imperiul Japonez": "After 1868 Japan industrialised rapidly and built an empire in Asia. It surrendered in 1945.",
+  "Statele Unite": "Independent since 1776, it expanded to the Pacific by buying and conquering land, much of it belonging to Indigenous peoples.",
+  "Brazilia": "A former Portuguese colony, independent since 1822. It abolished slavery only in 1888, the last country in the Americas to do so.",
+  "India": "Independent since 1947, when the former British colony was divided between India and Pakistan.",
+  "China": "A republic since 1912 and a communist state since 1949.",
+  "Cultura Yamnaia": "Herders of the steppe north of the Black Sea. Many researchers link them to the spread of the Indo-European languages, which include English.",
+  "Imperiul German": "A state unified in 1871 under Prussian leadership. It ended with the defeat of 1918."
+ }
+}
