@@ -179,7 +179,7 @@ for (const l of ['ro', 'en']) {
   const ascuns = ['note', 'epText', 'confidText', 'epPic', 'met', 'cat', 'expl', 'primC', 'popText', 'rangD'];
   const acasa = {
     ...T, head: head(l, { titlu: T.titlu, descriere: T.descriere, urls: baza }), baza: baza[l], altUrl: baza[alta[l]], altLang: alta[l], urlRang: urlR, urlEp: url(l, 'dirEpoci'),
-    note: T.note.map(p => `      <p>${p}</p>`).join('\n'), consent: consent(l), json: JSON.stringify({ ...Object.fromEntries(Object.entries(T).filter(([k]) => !ascuns.includes(k))), pagini: paginiImp }).replaceAll('<', '\\u003c'),
+    note: T.note.map(p => `      <p>${p}</p>`).join('\n'), consent: consent(l), json: JSON.stringify({ ...Object.fromEntries(Object.entries(T).filter(([k]) => !ascuns.includes(k))), pagini: paginiImp, eraUrl: T.ere.map((_, e) => urlEp(l, e)) }).replaceAll('<', '\\u003c'),
     prim: `  <section class="w sec" data-e="r"><h2>${T.primT}</h2><div class="prim">${castig.map(([k, e], c) => `<a href="${urlR}${k ? '#' + SL[k] : ''}"><b class="t">${esc(e.nume[j])}</b><span>${T.primC[c]}: ${valori(l, e)[k]}</span></a>`).join('')}</div><p class="mt"><a class="btn" href="${urlR}">${T.primB}</a></p></section>`,
     benzi: benzi(l), listaImp: lista(l, NI), subsol: subsol(l),
   };

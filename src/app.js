@@ -31,7 +31,7 @@ function load(k){const y=Y[k].an;return cache[y]??=fetch('/d/'+(y<0?'bc'+-y:'ad'
  const fs=topojson.feature(t,t.objects.m).features.filter(f=>f.geometry).map(f=>{const p=new Path2D();let best=null,ba=0;
   const pol=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
   for(const po of pol)po.forEach((r,q)=>{const s=r.map(c=>prj(c));s.forEach((c,j)=>j?p.lineTo(c[0],c[1]):p.moveTo(c[0],c[1]));p.closePath();if(!q){const a=Math.abs(d3.polygonArea(s));if(a>ba){ba=a;best=s}}});
-  const n=f.properties.n;return{n,e:N(n),g:f.properties.g||n,a:f.properties.a,p,l:n&&best?eticheta(best):null}});
+  const n=f.properties.n;return{n,e:N(n),g:f.properties.g||n,a:f.properties.a,p,b:best,l:n&&best?eticheta(best):null}});
  fs.sort((a,b)=>b.a-a.a);
  const m=d3.rollups(fs.filter(f=>f.n),v=>d3.sum(v,f=>f.a),f=>f.g).sort((a,b)=>b[1]-a[1]);return{fs,m,t:topojson.mesh(t,t.objects.m,(a,b)=>a!==b)}}).catch(e=>{delete cache[y];throw e})}
 function baza(){const s=Math.min(W/(X1-X0),H/(T1-T0));return[s,W/2-s*(X0+X1)/2,H/2-s*(T0+T1)/2]}
@@ -62,7 +62,22 @@ function fisa(){
 <dt>${T.peHarta}</dt><dd>${ys.length>1?t('dinPana',{a:sari(ys[0]),b:sari(ys.at(-1))}):t('doar',sari(ys[0]))}</dd></dl>
 <p class="leg">${pg?`<a class="btn" href="${T.pagini[pg]}">${t('pagina',esc(N(pg)))}</a>`:''}<a target="_blank" rel="noopener" href="https://${T.lang}.wikipedia.org/w/index.php?search=${encodeURIComponent(N(n))}">${t('wiki',nn)}</a></p></div>
 ${ys.length>1?`<div><div id="evo">${Y.filter(m=>m.an>=ys[0]&&m.an<=ys.at(-1)).map(m=>`<button data-y="${m.an}"${m.an===an?' aria-current="true"':''} aria-label="${et(m.an)}" title="${et(m.an)}"><u style="height:${(h[m.an]||0)/mx*100}%;background:${culoare(g)}"></u></button>`).join('')}</div><div class="cap2"><span>${ani(ys[0])}</span><span>${T.suprafata}</span><span>${ani(ys.at(-1))}</span></div></div>`:''}</div>`}
-function alege(s){sel=s;fisa();lista();draw();adresa()}
+// Info panel: 0 the period, 1 the largest, 2 peoples. On phones it can cover the map (.inalt).
+const pan=[...document.querySelectorAll('.pan')],file=[...document.querySelectorAll('#file button:not(#sus)')];
+function fila(k){pan.forEach((p,j)=>p.hidden=j!==k);file.forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
+function inalt(v){$('info').classList.toggle('inalt',v);$('sus').setAttribute('aria-expanded',v)}
+file.forEach((b,j)=>b.onclick=()=>fila(j));
+// Fly to a state picked from the list or the search: on a phone the small ones are only a few pixels wide.
+function zboara(){const P=cur.fs.filter(f=>f.g===sel?.g&&f.b).flatMap(f=>f.b);if(!P.length)return;
+ const[a,b]=d3.extent(P,p=>p[0]),[c,d]=d3.extent(P,p=>p[1]),[s,ox,oy]=baza(),k=Math.max(1,Math.min(7,.55*Math.min(W/(b-a),H/(d-c))/s));
+ D.transition().duration(linistit.matches?0:700).call(zm.transform,d3.zoomIdentity.translate(W/2-k*(ox+s*(a+b)/2),H/2-k*(oy+s*(c+d)/2)).scale(k))}
+const intreaga=()=>D.transition().duration(linistit.matches?0:500).call(zm.transform,d3.zoomIdentity);
+$('sus').onclick=()=>inalt(!$('info').classList.contains('inalt'));
+let y0=null;$('file').onpointerdown=e=>y0=e.clientY;
+$('file').onpointerup=e=>{if(y0!==null&&Math.abs(e.clientY-y0)>24)inalt(e.clientY<y0);y0=null};
+$('file').onpointercancel=()=>y0=null;
+function alege(s){if(s&&s.n!==sel?.n&&s.g!==sel?.g){fila(2);pan[2].scrollTop=0}
+ sel=s;fisa();lista();draw();adresa()}
 function lista(){const m=cur.m.slice(0,12),mx=m[0]?.[1]||1;$('top').innerHTML=m.map(([g,a],j)=>`<button data-j="${j}" aria-pressed="${sel?.g===g}"><u style="width:${a/mx*100}%;background:${culoare(g)}"></u><span class="et">${esc(N(g))}</span><small class="et">${km(a)}</small></button>`).join('')}
 
 // The address keeps the year and territory: #1279 or #1279/Mongol%20Empire
@@ -74,14 +89,14 @@ function dinAdresa(){const[a,...b]=location.hash.slice(1).split('/'),k=Y.findInd
 function show(k,s=sel){i=Math.max(0,Math.min(Y.length-1,k));const m=Y[i],me=++tok;
  $('s').value=i;$('s').setAttribute('aria-valuetext',ani(m.an));if($('an').textContent!==ani(m.an)){$('an').textContent=ani(m.an);if(!linistit.matches)$('an').animate([{transform:'translateY(60%)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.16,1,.3,1)'})}$('ce').textContent=m.text;
  $('po').innerHTML=t('populatia',lume(m.pop))+(m.interpolat?` <small>(${T.interpolat})</small>`:'');
- $('lume').innerHTML=m.lume.map((q,j)=>`<div><h3>${T.regiuni[j]}</h3><p>${esc(q)}</p></div>`).join('');
+ $('lume').innerHTML=m.lume.map((q,j)=>`<p><b>${T.regiuni[j]}</b> ${esc(q)}</p>`).join('');
  era=E.findLastIndex(q=>m.an>=q);document.documentElement.dataset.e=era;[...$('ere').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===era));
- $('topt').textContent=t('topAn',ani(m.an));
+ $('topt').textContent=t('topAn',ani(m.an));$('ep').textContent=t('eraPag',T.ere[era]);$('ep').href=T.eraUrl[era];if(!s)for(const p of pan)p.scrollTop=0;
  graf();$('tip').hidden=true;
  return load(i).then(d=>{if(me!==tok)return;cur=d;
   // The selection survives a year change, so you can watch a state grow or shrink.
   alege(s?.n?{n:s.g,g:s.g}:null);
-  for(const n of[i+1,i-1])if(Y[n])load(n).catch(()=>{})}).catch(e=>{console.error(e);if(me===tok)$('fisa').innerHTML='<p>'+T.eroareAn+'</p>'})}
+  for(const n of[i+1,i-1])if(Y[n])load(n).catch(()=>{})}).catch(e=>{console.error(e);if(me===tok){$('ce').textContent=T.eroareAn;fila(0)}})}
 const laAn=y=>{stop();return show(Y.findIndex(m=>m.an===y))};
 
 // One bar per map. Heights are world population; the current map takes the accent.
@@ -89,36 +104,37 @@ function graf(){const mx=Y.at(-1).pop;$('popv').textContent=lume(Y[i].pop);
  if(!$('graf').children.length)$('graf').innerHTML=Y.map(m=>`<u title="${ani(m.an)}: ${lume(m.pop)}" style="height:${Math.max(.6,m.pop/mx*100)}%"></u>`).join('');
  [...$('graf').children].forEach((u,j)=>u.classList.toggle('acum',j===i))}
 
-function stop(){clearTimeout(timer);timer=0;$('play').textContent=T.porneste}
+const buton=()=>{$('play').classList.toggle('merge',!!timer);$('play').lastChild.textContent=timer?T.opreste:T.porneste};
+function stop(){clearTimeout(timer);timer=0;buton()}
 function pas(){timer=setTimeout(()=>show(i+1).then(()=>{if(timer)i<Y.length-1?pas():stop()}),1800)}
-$('play').onclick=()=>{if(timer)return stop();$('play').textContent=T.opreste;if(i===Y.length-1)show(0);pas()};
+$('play').onclick=()=>{if(timer)return stop();if(i===Y.length-1)show(0);pas();buton()};
 $('s').oninput=e=>{stop();show(+e.target.value)};
 $('pv').onclick=()=>{stop();show(i-1)};
 $('nx').onclick=()=>{stop();show(i+1)};
 $('ere').innerHTML=T.ere.map(e=>`<button data-e="${T.ere.indexOf(e)}">${e}</button>`).join('');
 [...$('ere').children].forEach((b,j)=>b.onclick=()=>{stop();show(Y.findIndex(m=>m.an>=E[j]))});
-$('top').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=cur.m[b.dataset.j][0];alege(sel?.g===g?null:{n:g,g});$('h').scrollIntoView({block:'nearest'})};
-$('fisa').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='gata')alege(null);else laAn(+b.dataset.y)};
+$('top').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=cur.m[b.dataset.j][0];inalt(false);alege({n:g,g});fila(2);zboara()};
+$('fisa').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='gata'){alege(null);intreaga()}else laAn(+b.dataset.y)};
 $('graf').onclick=e=>{const b=$('graf').getBoundingClientRect();stop();show(Math.floor((e.clientX-b.left)/b.width*Y.length))};
 
 const simplu=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function cauta(){const q=simplu($('q').value);if(!q)return;const K=Object.keys(ist),varf=g=>Math.max(...Object.values(ist[g]));
  const g=K.find(n=>simplu(N(n))===q)||K.find(n=>simplu(n)===q)||d3.greatest(K.filter(n=>simplu(N(n)).includes(q)||simplu(n).includes(q)),varf);
  $('q').setCustomValidity(g?'':T.negasit);if(!g)return $('q').reportValidity();
- $('q').value=N(g);$('q').blur();stop();const mx=varf(g);show(Y.findIndex(m=>ist[g][m.an]===mx),{n:g,g})}
+ $('q').value='';$('q').blur();inalt(false);stop();const mx=varf(g);show(Y.findIndex(m=>ist[g][m.an]===mx),{n:g,g}).then(zboara)}
 $('cauta').onsubmit=e=>{e.preventDefault();cauta()};
 $('q').oninput=e=>{$('q').setCustomValidity('');if(e.inputType==='insertReplacementText'||!e.inputType){if(cheie($('q').value))cauta()}};
 
-const zm=d3.zoom().scaleExtent([1,16]).filter(e=>e.type==='wheel'?e.ctrlKey||z.k>1||e.metaKey:!e.button&&!(e.type==='touchstart'&&e.touches.length<2&&z.k===1)).on('zoom',e=>{z=e.transform;cv.style.touchAction=z.k>1?'none':'pan-y';$('tip').hidden=true;draw()});
+const zm=d3.zoom().scaleExtent([1,16]).filter(e=>e.type==='wheel'?e.ctrlKey||z.k>1||e.metaKey:!e.button&&!(e.type==='touchstart'&&e.touches.length<2&&z.k===1)).on('zoom',e=>{z=e.transform;cv.style.touchAction=z.k>1?'none':'pan-y';$('tip').hidden=true;$('zr').hidden=z.k===1;draw()});
 const D=d3.select(cv).call(zm);cv.style.touchAction='pan-y';
-$('zp').onclick=()=>D.call(zm.scaleBy,1.7);$('zm').onclick=()=>D.call(zm.scaleBy,1/1.7);$('zr').onclick=()=>D.call(zm.transform,d3.zoomIdentity);
+$('zp').onclick=()=>D.call(zm.scaleBy,1.7);$('zm').onclick=()=>D.call(zm.scaleBy,1/1.7);$('zr').onclick=intreaga;
 function sub(e){if(!cur)return;const[s,ox,oy]=baza(),k=s*z.k,b=cv.getBoundingClientRect();x.setTransform(1,0,0,1,0,0);
  return cur.fs.findLast(f=>x.isPointInPath(f.p,(e.clientX-b.left-z.x-z.k*ox)/k,(e.clientY-b.top-z.y-z.k*oy)/k,'evenodd'))}
 cv.addEventListener('click',e=>{const f=sub(e);alege(!f||sel&&f.n&&sel.n===f.n?null:{n:f.n,g:f.g})});
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const f=sub(e),t=$('tip'),b=cv.getBoundingClientRect(),px=e.clientX-b.left;t.hidden=!f?.n;if(t.hidden)return;
  t.textContent=N(f.n)+(f.g!==f.n?' ('+N(f.g)+')':'');t.style.transform=`translate(${Math.min(px+14,W-t.offsetWidth-4)}px,${Math.max(0,e.clientY-b.top-34)}px)`});
 cv.addEventListener('pointerleave',()=>$('tip').hidden=true);
-const ro=new ResizeObserver(()=>{W=$('h').clientWidth;H=Math.round(Math.max(230,Math.min(W*(T1-T0)/(X1-X0)+12,innerHeight-$('h').offsetTop-$('ctl').offsetHeight)));R=Math.min(3,devicePixelRatio||1);cv.style.height=H+'px';cv.width=W*R;cv.height=H*R;zm.extent([[0,0],[W,H]]).translateExtent([[0,0],[W,H]]);draw()});
+const ro=new ResizeObserver(()=>{W=$('h').clientWidth;H=$('h').clientHeight;R=Math.min(3,devicePixelRatio||1);cv.width=W*R;cv.height=H*R;zm.extent([[0,0],[W,H]]).translateExtent([[0,0],[W,H]]);draw()});
 ro.observe($('h'));
 document.fonts?.ready.then(draw);
 addEventListener('hashchange',()=>{if(Y.length){stop();show(...dinAdresa())}});
@@ -126,5 +142,5 @@ addEventListener('hashchange',()=>{if(Y.length){stop();show(...dinAdresa())}});
 Promise.all(['momente','culori','fise','istoric',...(EN?['en']:[])].map(get)).then(r=>{let en;[Y,col,fise,ist,en]=r;
  if(en){nume=en.nume;fise=en.fise;Y=Y.map(m=>({...m,...en.momente[m.an]}));for(const k in nume)if(ist[k])invers[nume[k]]??=k}$('s').max=Y.length-1;
  $('nume').innerHTML=[...new Set(Object.keys(ist).map(N))].sort((a,b)=>a.localeCompare(b,T.lang)).map(n=>`<option value="${esc(n)}">`).join('');
- return show(...dinAdresa())}).catch(e=>{console.error(e);$('fisa').innerHTML='<p>'+T.eroare+'</p>'});
+ return show(...dinAdresa())}).catch(e=>{console.error(e);$('ce').textContent=T.eroare});
 }

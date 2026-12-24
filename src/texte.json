@@ -12,7 +12,6 @@
   "micsoreaza": "Micșorează",
   "toata": "Toată harta",
   "atinge": "Atinge un teritoriu ca să afli cine locuia acolo.",
-  "atunci": "În același timp, în lume",
   "top": "Cele mai întinse teritorii",
   "popTitlu": "Câți eram pe Pământ",
   "popText": "Am avut nevoie de aproape toată istoria ca să ajungem la un miliard, în jurul anului 1800. De la 1 la 7 miliarde au trecut cam 200 de ani. Fiecare bară este o hartă; apasă pe una ca să mergi la ea.",
@@ -187,7 +186,13 @@
    "<b>Nu e un clasament moral.</b> Aproape toate au crescut prin război și mulți oameni au plătit scump. De aceea fiecare fișă are și o parte întunecată."
   ],
   "locCl": "Locul {} în clasament",
-  "credite": "Imagini"
+  "credite": "Imagini",
+  "info": "Informații despre anul ales",
+  "filaAn": "Perioada",
+  "filaTop": "Cele mai mari",
+  "filaPop": "Popoare",
+  "panou": "Mărește panoul",
+  "eraPag": "Mai mult despre: {}"
  },
  "en": {
   "lang": "en",
@@ -202,7 +207,6 @@
   "micsoreaza": "Zoom out",
   "toata": "Whole map",
   "atinge": "Select a territory to find out who lived there.",
-  "atunci": "Meanwhile, around the world",
   "top": "Largest territories",
   "popTitlu": "How many people were alive",
   "popText": "It took almost all of history to reach one billion, around 1800. Going from 1 to 7 billion took about 200 years. Each bar is one map; select one to go there.",
@@ -377,6 +381,12 @@
    "<b>This is not a moral ranking.</b> Almost all of them grew through war, and many people paid dearly. That is why every card has a dark side."
   ],
   "locCl": "Number {} in the ranking",
-  "credite": "Pictures"
+  "credite": "Pictures",
+  "info": "About the chosen year",
+  "filaAn": "The period",
+  "filaTop": "Largest",
+  "filaPop": "Peoples",
+  "panou": "Expand the panel",
+  "eraPag": "More about: {}"
  }
 }

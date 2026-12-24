@@ -1,7 +1,7 @@
 // Google Analytics loads only after the visitor accepts. The answer is kept in this browser.
 {
 const bar=document.getElementById('cookie'),id=bar.dataset.ga,KEY='ga-consent';
-document.body.prepend(bar); // in the page flow, so it never covers the timeline
+(document.getElementById('info')||document.body)[document.getElementById('info')?'append':'prepend'](bar); // never covers the map or timeline
 const read=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
 const save=v=>{try{localStorage.setItem(KEY,v)}catch{}};
 function load(){

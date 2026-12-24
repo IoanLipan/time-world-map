@@ -4,16 +4,17 @@
 <script defer src="/app.js"></script>
 </head>
 <body>
+<div id="atlas">
 <header>
-  <nav class="sus w"><a class="marca" href="{{baza}}">{{site}}</a><a href="{{urlRang}}">{{rang}}</a><a href="{{urlEp}}">{{epoci}}</a><a id="limba" href="{{altUrl}}" hreflang="{{altLang}}" lang="{{altLang}}">{{altaLimba}}</a>
-    <form id="cauta" role="search">
-      <input id="q" type="search" list="nume" autocomplete="off" placeholder="{{cauta}}" aria-label="{{cauta}}">
-      <datalist id="nume"></datalist>
-    </form>
-  </nav>
+  <nav class="sus w"><a class="marca" href="{{baza}}">{{site}}</a><a href="{{urlRang}}">{{rang}}</a><a class="lat" href="{{urlEp}}">{{epoci}}</a><a id="limba" href="{{altUrl}}" hreflang="{{altLang}}" lang="{{altLang}}">{{altaLimba}}</a></nav>
   <div class="w" id="cap0">
     <div class="rise"><span id="an">&nbsp;</span></div>
-    <div><h1>{{h1}}</h1><p id="ce"></p><p id="po"></p></div>
+    <h1>{{h1}}</h1>
+    <div id="pasi">
+      <button id="pv" aria-label="{{anterioara}}">‹</button>
+      <button id="play"><i></i><span>{{porneste}}</span></button>
+      <button id="nx" aria-label="{{urmatoare}}">›</button>
+    </div>
   </div>
 </header>
 
@@ -21,31 +22,32 @@
   <canvas id="c" role="img" aria-label="{{hartaAlt}}"></canvas>
   <div id="tip" hidden></div>
   <div id="zoom">
+    <button id="zr" aria-label="{{toata}}" hidden>⤢</button>
     <button id="zp" aria-label="{{mareste}}">+</button>
     <button id="zm" aria-label="{{micsoreaza}}">−</button>
-    <button id="zr" aria-label="{{toata}}">⤢</button>
   </div>
 </div>
 <div id="ctl" class="w">
-  <div id="row">
-    <button id="pv" aria-label="{{anterioara}}">‹</button>
-    <input id="s" type="range" min="0" step="1" aria-label="{{anul}}">
-    <button id="nx" aria-label="{{urmatoare}}">›</button>
-    <button id="play">{{porneste}}</button>
-  </div>
+  <input id="s" type="range" min="0" step="1" aria-label="{{anul}}">
   <div id="ere"></div>
 </div>
 
+<!-- Fixed size: its text scrolls inside, so nothing above it ever moves. -->
+<section id="info" data-t="0" aria-label="{{info}}">
+  <div id="file"><button aria-pressed="true">{{filaAn}}</button><button aria-pressed="false">{{filaTop}}</button><button aria-pressed="false">{{filaPop}}</button><button id="sus" aria-expanded="false" aria-label="{{panou}}"><i></i></button></div>
+  <div class="pan"><p id="ce"></p><p id="po"></p><div id="lume"></div><p><a id="ep" href="{{urlEp}}"></a></p></div>
+  <div class="pan" hidden><h2 class="vh" id="topt">{{top}}</h2><div id="top"></div></div>
+  <div class="pan" hidden>
+    <form id="cauta" role="search">
+      <input id="q" type="search" list="nume" autocomplete="off" placeholder="{{cauta}}" aria-label="{{cauta}}">
+      <datalist id="nume"></datalist>
+    </form>
+    <div id="fisa" aria-live="polite"><p>{{atinge}}</p></div>
+  </div>
+</section>
+</div>
+
 <main>
-  <section class="w" id="fisa" aria-live="polite"><p>{{atinge}}</p></section>
-  <section class="w sec" style="padding-top:clamp(32px,4vw,64px)">
-    <h2>{{atunci}}</h2>
-    <div id="lume"></div>
-  </section>
-  <section class="w sec" style="padding-top:0">
-    <h2 id="topt">{{top}}</h2>
-    <div id="top"></div>
-  </section>
   <section class="sec" id="pop">
     <div class="w split"><h2>{{popTitlu}}</h2><p>{{popText}}</p></div>
     <p class="w" id="popv"></p>
