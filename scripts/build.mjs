@@ -200,7 +200,7 @@ ${ms.map(m => { const q = D.momente[m.an]; return `<h2><a href="${baza[l]}#${m.a
     `<h1>${T.confid}</h1>${T.confidText.filter((p, i) => GA || (i !== 1 && i !== 2)).map(p => `<p>${p}</p>`).join('')}`);
 }
 
-for (const f of ['app.js', 'style.css', 'consent.js', 'favicon.svg', 'og.png', 'og-en.png']) if (fs.existsSync(src(f))) fs.copyFileSync(src(f), path.join(out, f));
+for (const f of ['app.js', 'style.css', 'consent.js', 'favicon.svg', 'og.png', 'og-en.png', 'googlec5f8042ca352dc47.html']) if (fs.existsSync(src(f))) fs.copyFileSync(src(f), path.join(out, f));
 fs.cpSync(src('d'), path.join(out, 'd'), { recursive: true });
 write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404</title><link rel="stylesheet" href="/style.css"></head><body><main class="w art"><h1>404</h1><p>${texte.en.n404} <a href="/en/">${texte.en.site}</a></p><p lang="ro">${texte.ro.n404} <a href="/">${texte.ro.site}</a></p></main></body></html>`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${URL_}/sitemap.xml\n`);
